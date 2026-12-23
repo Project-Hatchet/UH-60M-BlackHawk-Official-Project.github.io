@@ -1,74 +1,179 @@
 ---
-title: Contributing to the docs
-lead: How this manual is built, the conventions its pages follow, and how to draw a figure.
-keywords: [contributing, docs, documentation, jekyll, markdown, figures, pull request, conventions]
-redirect_from:
-  - /dev-docs-contributing.html
+title: Contributing to the documentation
+lead: How to improve the UH-60M Black Hawk field manual.
+keywords: [contributing, documentation, jekyll, markdown, figures, pull request]
 ---
 
-The manual lives in its own [GitHub repository]({{ site.links.docs_repo }}). GitHub Pages builds the site from the `master` branch with Jekyll. To contribute, fork the repository, make your changes on a branch, and open a pull request against `master`.
+This repository contains the documentation for the UH-60M Black Hawk Official
+Project mod for Arma 3. Documentation changes are welcome, including
+corrections, clarifications, new procedures, and improved illustrations.
+
+## Contribution workflow
+
+1. Fork the [documentation repository]({{ site.links.docs_repo }}).
+2. Create a branch for your change.
+3. Make the smallest focused change that solves the problem.
+4. Build and check the site locally.
+5. Open a pull request against `master`.
+
+Use the [issue tracker]({{ site.links.issues }}) for errors, missing
+information, or proposed documentation work. Use [Discord]({{ site.links.discord
+}}) for questions that need discussion before you begin.
 
 ## What to write
 
-- **Describe the mod as it is.** Write about the current `master` of the [mod]({{ site.links.github }}), and check what you write against its code. If the code cannot confirm something, leave it out.
-- **Write for players.** Plain words, short sentences, "you" for the reader. Say what a control does and when you would use it.
-- **Say what is missing.** A button that the aircraft shows but the mod does not simulate gets "not simulated", nothing more.
-- Describe things in your own words rather than quoting outside publications.
+- Describe the current UH-60M mod, not an earlier version or another aircraft.
+- Write for players and crew members. Prefer clear instructions and short
+  sentences.
+- Explain what a control or system does and when the reader should use it.
+- Distinguish between implemented, unavailable, and incomplete functionality.
+- Verify procedures in the mod where possible. Do not present guesses as facts.
+- Use the terminology already used by the aircraft and the surrounding pages.
+- Keep unrelated wording, formatting, and site changes out of a focused pull
+  request.
 
-## Building it locally
+## Where content belongs
 
-With Docker, from the repository folder:
+| Content | Location |
+| --- | --- |
+| Player guides and procedures | `guides/` |
+| Shared vehicle or scripting framework | `framework/` |
+| Changelogs and stable reference material | `reference/` |
+| Navigation entries | `_data/nav.yml` |
+| Figure specifications | `_data/figures/` |
+| Generated figure SVGs | `_includes/figures/` |
+| Site images | `images/` |
+| Site styling and behavior | `assets/` |
 
-```
-docker run --rm -v "$PWD:/srv/jekyll" jekyll/jekyll:pages jekyll build
-python -m http.server 4000 --directory _site
-```
-
-Then open `http://localhost:4000`. Move `Gemfile` and `Gemfile.lock` aside while the build runs; the image brings its own GitHub Pages gems.
+Pages normally use the directory that matches their navigation section. New
+pages must be added to `_data/nav.yml`; creating a Markdown file alone does not
+add it to the site menu.
 
 ## Writing a page
 
-Pages are Markdown in the folder of their section, such as `weapons/cannon.md`. Each starts with front matter:
+Each Markdown page begins with YAML front matter:
 
 ```yaml
 ---
-title: M230 cannon
-lead: One sentence under the title.
-keywords: [words, the, search, should, match]
-seats: [PLT, CPG]          # the crew stations it applies to
-redirect_from:
-  - /weapons-m230.html     # an old address that should land here
+title: Page title
+lead: One sentence describing the page.
 ---
 ```
 
-Add the page to the menu in `_data/nav.yml`.
+Use the existing pages in the same section as examples. Link to other pages
+and images with `relative_url` so links work both locally and on GitHub Pages:
 
-| To show | Write |
-|---|---|
-| A key binding | `{% raw %}{% include key.html id="fza_ah64_wasGun" %}{% endraw %}`. The bindings are in `_data/keybinds.yml`; Arma's own have `vanilla: true`. |
-| An MPD button | `` `L3`{: .vab} `` |
-| Text on a display | `` `FUEL`{: .mpd} `` |
-| A procedure | A numbered list followed by `{: .steps}` |
-| A tip, note, caution or warning | A blockquote followed by `{: .tip}`, `{: .note}`, `{: .caution}` or `{: .warning}` |
-| A wide table | Wrapped in `<div class="table-wrap" markdown="1">` and `</div>`, with blank lines inside |
-| The UFD | `<div class="ufd"><pre>...</pre></div>` |
-| A figure | `{% raw %}{% include fig.html id="mpd-fuel" %}{% endraw %}` |
-
-Links to other pages and images go through `relative_url`:
-
-```
-{% raw %}[TADS]({{ '/targeting/tads/' | relative_url }})
-<img class="sym" src="{{ '/assets/icons/fcr/mpd/nts.png' | relative_url }}" alt="Next to shoot">{% endraw %}
+```liquid
+[Startup]({{ '/guides/engine-startup/startup/' | relative_url }})
+<img src="{{ '/images/example.png' | relative_url }}" alt="Description">
 ```
 
-A heading gets an anchor from its text, or set one with `## Heading {#id}`. Inside a table cell or list item, `{#id}` does not work: use `<span id="id"></span>`. An include used in a table cell must not end with a line break.
+Use Markdown headings to structure the page. Procedures should use numbered
+lists. Keep image alternative text meaningful, and include a caption or
+explanation when an image is necessary to understand a procedure.
 
 ## Figures
 
-The MPD and IHADSS figures are drawn from the mod's own source by the scripts in `_tools/figures`, so they match what the aircraft shows. Each figure is a spec in `_data/figures/<id>.yml` with its page state, caption and numbered callouts; the build writes the picture to `_includes/figures/`. The callout lines stop at the edge of what they point to.
+Figures use a YAML specification and a generated SVG:
 
-See `_tools/figures/README.md` for what to install and how to write a spec. Rebuild only the figures you change: rebuilding the others moves their callouts by a pixel or two.
+```text
+_data/figures/<id>.yml
+_includes/figures/<id>.svg
+```
 
-## Developer pages
+Insert a figure into a page with:
 
-The [developer pages]({{ '/developer/guidelines/' | relative_url }}) are archived from the 2.x manual. Each says at the top which parts no longer match the mod.
+```liquid
+{% raw %}{% include fig.html id="uh60m-example" %}{% endraw %}
+```
+
+The example above renders as follows:
+
+{% include fig.html id="uh60m-example" %}
+
+The YAML specification defines the SVG `viewBox`, drawing elements, and
+optional numbered callouts. Callout numbers must match the generated markers
+and the legend shown with the figure.
+
+Install the Python dependency listed in `requirements.txt`, then rebuild
+figures with:
+
+```bash
+python -m pip install -r requirements.txt
+python _tools/figures/build_figures.py
+```
+
+You can rebuild only selected figures:
+
+```bash
+python _tools/figures/build_figures.py mpd-eng
+```
+
+Review the generated SVG when changing a figure. Confirm that the figure
+renders, callout lines point to the intended controls, and the marker numbers
+match the legend.
+
+## Building the site locally
+
+The project uses Ruby, Bundler, and Jekyll. Install the Ruby version supported
+by the `Gemfile`, then run:
+
+```bash
+bundle install
+bundle exec jekyll serve
+```
+
+Open <http://localhost:4000>. To perform a production-style build instead:
+
+```bash
+bundle exec jekyll build
+```
+
+Docker is also supported:
+
+```bash
+docker compose up --build
+```
+
+The Docker server is available at <http://localhost:4000>. Stop it with:
+
+```bash
+docker compose down
+```
+
+## Checks before opening a pull request
+
+Run the site build:
+
+```bash
+bundle exec jekyll build
+```
+
+Run the link and HTML check:
+
+```bash
+bundle exec htmlproofer ./_site --allow-hash-href --empty-alt-ignore --assume-extension
+```
+
+Then verify that:
+
+- the changed page appears in the navigation;
+- internal links use the correct generated URLs;
+- images load and have useful alternative text;
+- figures and callout legends match;
+- procedures and terminology are consistent with nearby pages;
+- no unrelated generated, local, or temporary files are included.
+
+GitHub Actions runs the Jekyll build for pushes and pull requests targeting
+`master`. A pull request should pass that build before it is considered ready
+for review.
+
+## Pull requests
+
+Describe the user-facing result in the pull-request summary. Include the
+affected pages, explain any behavior or terminology decision, and report the
+local checks you ran. Include screenshots when changing layout, styling,
+figures, or other visual content.
+
+Reviewers may ask for corrections to technical accuracy, terminology,
+navigation, accessibility, or generated assets before merging.

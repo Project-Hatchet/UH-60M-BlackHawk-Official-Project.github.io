@@ -1,0 +1,59 @@
+title: Example UH-60M display
+kind: mpd
+caption: Example display with callouts.
+viewBox: [0, 0, 1000, 600]
+gutter: 90
+elements:
+  - type: rect
+    x: 100
+    y: 80
+    width: 800
+    height: 440
+    rx: 18
+    fill: "#101813"
+    stroke: "#4b6b50"
+    stroke-width: 4
+  - type: text
+    x: 500
+    y: 135
+    text: UH-60M MULTI-FUNCTION DISPLAY
+    fill: "#9aff78"
+    font-family: "IBM Plex Sans, sans-serif"
+    font-size: 28
+    text-anchor: middle
+  - type: line
+    x1: 180
+    y1: 220
+    x2: 820
+    y2: 220
+    stroke: "#55765a"
+    stroke-width: 3
+  - type: text
+    x: 500
+    y: 350
+    text: ENGINE TORQUE
+    fill: "#f2f6f3"
+    font-family: "IBM Plex Sans, sans-serif"
+    font-size: 34
+    text-anchor: middle
+  - type: text
+    x: 500
+    y: 410
+    text: 72%
+    fill: "#ffb547"
+    font-family: "IBM Plex Mono, monospace"
+    font-size: 52
+    text-anchor: middle
+callouts:
+  - n: 1
+    x: 500
+    y: 350
+    side: r
+    label: Engine torque
+    text: Current engine torque indication.
+  - n: 2
+    x: 500
+    y: 135
+    side: t
+    label: Display title
+    text: The active display title.

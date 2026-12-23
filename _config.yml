@@ -1,16 +1,16 @@
-title: AH-64D Apache Longbow
+title: UH-60M Black Hawk
 subtitle: Field Manual
-version: "3.0"
-description: The player's manual for the AH-64D Apache Longbow Official Project mod for Arma 3.
-url: https://ah-64d-apache-official-project.github.io
-baseurl: ""
+version: "0.7.10"
+description: Documentation for the UH-60M Black Hawk Official Project mod for Arma 3.
+url: https://project-hatchet.github.io
+baseurl: /UH-60M-BlackHawk-Official-Project.github.io
 
 links:
   steam: https://steamcommunity.com/sharedfiles/filedetails/?id=1351428303
   discord: https://discord.gg/rB6yDDy
-  github: https://github.com/AH-64D-Apache-Official-Project/AH-64D
-  issues: https://github.com/AH-64D-Apache-Official-Project/AH-64D/issues
-  docs_repo: https://github.com/AH-64D-Apache-Official-Project/AH-64D-Apache-Official-Project.github.io
+  github: https://github.com/Project-Hatchet/UH-60M-BlackHawk-Official-Project.github.io
+  issues: https://github.com/Project-Hatchet/UH-60M-BlackHawk-Official-Project.github.io/issues
+  docs_repo: https://github.com/Project-Hatchet/UH-60M-BlackHawk-Official-Project.github.io
 
 permalink: pretty
 markdown: kramdown

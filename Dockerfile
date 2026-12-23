@@ -1,15 +1,15 @@
-FROM jekyll/builder:4.2.2 AS build
+FROM jekyll/builder:latest AS build
 
 WORKDIR /tmp
 COPY Gemfile Gemfile.lock ./
 RUN bundle install
 
-FROM jekyll/jekyll:4.2.2
+FROM jekyll/jekyll:latest
 
-COPY --from=build /usr/gem /usr/gem
+COPY --from=build /usr/local/bundle /usr/local/bundle
 
 VOLUME /src
 EXPOSE 4000
 
 WORKDIR /src
-ENTRYPOINT ["bundle", "exec", "jekyll", "serve", "--no-watch", "-H", "0.0.0.0"]
+ENTRYPOINT ["bundle", "exec", "jekyll", "serve", "--livereload", "-H", "0.0.0.0"]
