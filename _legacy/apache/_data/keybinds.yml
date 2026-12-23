@@ -1,0 +1,303 @@
+# Bindings in Options > Controls > AH-64D Official Project, from the mod's CfgUserActions and default presets.
+# keys: the default binding; omit for unbound.
+
+fza_ah64_v30_sightSelectHMD:
+  name: Sight Select HMD
+  group: Sights
+  keys: [Shift, "1"]
+  desc: Makes the helmet the selected sight.
+fza_ah64_v30_sightSelectTADS:
+  name: Sight Select TADS
+  group: Sights
+  keys: [Shift, "2"]
+  desc: CPG only. Makes the TADS the selected sight.
+fza_ah64_v30_sightSelectFCR:
+  name: Sight Select FCR
+  group: Sights
+  keys: [Shift, "3"]
+  desc: Makes the fire control radar the selected sight and takes ownership of it. Needs the radar fitted.
+fza_ah64_v30_sightSelectLink:
+  name: Sight Select Link
+  group: Sights
+  keys: [Shift, "4"]
+  desc: CPG only, radar fitted. Links the other sensor to the selected sight, or unlinks it.
+fza_ah64_sightSlave:
+  name: Sight Slave
+  group: Sights
+  keys: [Shift, F]
+  desc: Slaves the selected sight to the acquisition source, or releases it.
+fza_ah64_nvsSelectPnvs:
+  name: NVS Select PNVS
+  group: Night vision
+  desc: Takes the PNVS as your night vision sensor; the other crew station gets the TADS.
+fza_ah64_nvsSelectTads:
+  name: NVS Select TADS
+  group: Night vision
+  desc: Takes the TADS FLIR as your night vision sensor; the other crew station gets the PNVS.
+fza_ah64_symbologySelectUp:
+  name: Symbology Select Up
+  group: IHADSS
+  keys: [Shift, B]
+  desc: Transition flight symbology, or cruise if already in transition.
+fza_ah64_symbologySelectDown:
+  name: Symbology Select Down
+  group: IHADSS
+  keys: [Ctrl, B]
+  desc: Hover flight symbology, or bob-up if already in hover. Selecting bob-up stores your position and heading.
+fza_ah64_symbologySelectPress:
+  name: Symbology Select Press
+  group: IHADSS
+  keys: [B]
+  desc: Opens the FLT page on your left MPD.
+fza_ah64_laserDesig:
+  name: LRFD Second Detent (Lase)
+  group: Laser
+  keys: [G]
+  desc: Fires the laser rangefinder/designator while held.
+fza_ah64_lstAuto:
+  name: "LST Mode: Auto"
+  group: Laser
+  desc: CPG. Arms the laser spot tracker and scans the TADS for the LST code.
+fza_ah64_lstOff:
+  name: "LST Mode: Off"
+  group: Laser
+  desc: CPG. Turns the laser spot tracker off.
+fza_ah64_lstManual:
+  name: "LST Mode: Manual"
+  group: Laser
+  desc: CPG. Arms the laser spot tracker while you slew the TADS by hand.
+fza_ah64_cpgStoreUpdate:
+  name: CPG Store/Update
+  group: Laser
+  keys: [Shift, G]
+  desc: CPG. Stores a target point along the selected sight's line of sight at the range shown.
+fza_ah64_fcrSingleScan:
+  name: FCR Single Scan
+  group: Fire control radar
+  keys: [Shift, R]
+  desc: Starts a single radar scan, or stops a scan in progress.
+fza_ah64_fcrContinuousScan:
+  name: FCR Continuous Scan
+  group: Fire control radar
+  keys: [Ctrl, R]
+  desc: Starts a continuous radar scan, or changes a single scan to continuous. Pressed again, stops the scan. For the crew station with FCR as its sight.
+fza_ah64_fcrCued:
+  name: FCR Cued Search
+  group: Fire control radar
+  desc: Points the radar at the No. 1 RFI emitter and performs one scanburst on it. Needs the RFI.
+fza_ah64_fcrScanSize_W:
+  name: FCR Scan Size Wide (W)
+  group: Fire control radar
+  desc: Wide scan. Takes effect at the next scan.
+fza_ah64_fcrScanSize_M:
+  name: FCR Scan Size Medium (M)
+  group: Fire control radar
+  desc: Medium scan.
+fza_ah64_fcrScanSize_N:
+  name: FCR Scan Size Narrow (N)
+  group: Fire control radar
+  desc: Narrow scan.
+fza_ah64_fcrScanSize_Z:
+  name: FCR Scan Size Zoom (Z)
+  group: Fire control radar
+  desc: Zoom scan.
+fza_ah64_fcrModeGTM:
+  name: Ground Targeting Mode (GTM)
+  group: Fire control radar
+  keys: [Z, "5"]
+  desc: Radar to ground targeting mode.
+fza_ah64_fcrModeATM:
+  name: Air Targeting Mode (ATM)
+  group: Fire control radar
+  keys: [Z, "6"]
+  desc: Radar to air targeting mode.
+fza_ah64_fcrModeRMAP:
+  name: Radar Map Mode (RMAP)
+  group: Fire control radar
+  keys: [Z, "7"]
+  desc: Radar to radar map mode. Selected again, toggles the video underlay.
+fza_ah64_fcrModeTPM:
+  name: Terrain Profiles Mode (TPM)
+  group: Fire control radar
+  keys: [Z, "8"]
+  desc: Radar to terrain profile mode.
+fza_ah64_tadsLHGFov_W:
+  name: TADS LHG FOV Switch - W
+  group: TADS
+  desc: TADS wide field of view.
+fza_ah64_tadsLHGFov_M:
+  name: TADS LHG FOV Switch - M
+  group: TADS
+  desc: TADS medium field of view.
+fza_ah64_tadsLHGFov_N:
+  name: TADS LHG FOV Switch - N
+  group: TADS
+  desc: TADS narrow field of view.
+fza_ah64_tadsLHGFov_Z:
+  name: TADS LHG FOV Switch - Z
+  group: TADS
+  desc: TADS zoom field of view.
+fza_ah64_SensorSelect_FLIR:
+  name: LHG Sensor Select Switch - FLIR
+  group: TADS
+  keys: [Alt, "5"]
+  desc: TADS sensor to FLIR.
+fza_ah64_SensorSelect_DTV:
+  name: LHG Sensor Select Switch - DTV
+  group: TADS
+  keys: [Alt, "6"]
+  desc: TADS sensor to day TV.
+fza_ah64_SensorSelect_DVO:
+  name: LHG Sensor Select Switch - DVO
+  group: TADS
+  keys: [Alt, "7"]
+  desc: TADS sensor to direct view optics.
+fza_ah64_tadsLHGLmc:
+  name: LHG LMC Button
+  group: TADS
+  keys: [Ctrl, T]
+  desc: Toggles the linear motion compensator.
+fza_ah64_iatEngage:
+  name: "IAT/OFS: IAT"
+  group: TADS
+  desc: "CPG. Tap to track the target nearest the reticle, hold to size the gates, press again for manual track. See the image auto tracker."
+fza_ah64_iatOffset:
+  name: "IAT/OFS: OFS"
+  group: TADS
+  desc: CPG. While tracking, lets your aim input move the line of sight about the target; again to return to it.
+fza_ah64_iatPolarityWhite:
+  name: "IAT Polarity: White"
+  group: TADS
+  desc: CPG. The image auto tracker looks for a white target.
+fza_ah64_iatPolarityAuto:
+  name: "IAT Polarity: Auto"
+  group: TADS
+  desc: CPG. The image auto tracker chooses its polarity.
+fza_ah64_iatPolarityBlack:
+  name: "IAT Polarity: Black"
+  group: TADS
+  desc: CPG. The image auto tracker looks for a black target.
+fza_ah64_mpdCursorUp:
+  name: "MPD Cursor: Up"
+  group: MPD cursor
+  desc: Moves your MPD cursor up, faster the further it is pushed and the longer it is held. Bind to an axis, a hat or a key.
+fza_ah64_mpdCursorDown:
+  name: "MPD Cursor: Down"
+  group: MPD cursor
+  desc: Moves your MPD cursor down.
+fza_ah64_mpdCursorLeft:
+  name: "MPD Cursor: Left"
+  group: MPD cursor
+  desc: Moves your MPD cursor left. Pushed again at the inner edge of an MPD, it moves onto the other one.
+fza_ah64_mpdCursorRight:
+  name: "MPD Cursor: Right"
+  group: MPD cursor
+  desc: Moves your MPD cursor right.
+fza_ah64_mpdCursorEnter:
+  name: "MPD Cursor: Enter"
+  group: MPD cursor
+  desc: Presses the button whose label the cursor is on, or acts on what it is over on the TSD or FCR page.
+fza_ah64_mpdCursorDisplaySelect:
+  name: "MPD Cursor: Display Select"
+  group: MPD cursor
+  desc: Moves your MPD cursor to the center of your other MPD.
+fza_ah64_wasGun:
+  name: WAS Gun
+  group: Weapons
+  keys: ["1"]
+  desc: Actions the cannon in your crew station, or de-actions it.
+fza_ah64_wasRkt:
+  name: WAS Rockets
+  group: Weapons
+  keys: ["2"]
+  desc: Actions the rockets in your crew station, or de-actions them.
+fza_ah64_wasMsl:
+  name: WAS Missiles
+  group: Weapons
+  keys: ["3"]
+  desc: Actions the missiles in your crew station, or de-actions them.
+fza_ah64_missileAdvance:
+  name: Missile Advance
+  group: Weapons
+  desc: Steps to the next missile. Only in manual missile mode.
+fza_ah64_collectiveEmergJett:
+  name: Emergency Jettison
+  group: Weapons
+  desc: Jettisons all wing stores.
+fza_ah64_chaffConsent:
+  name: Chaff / Consent
+  group: Countermeasures
+  keys: [C]
+  desc: "US equipment: fires one chaff cartridge, with chaff at ARM. British equipment: fires chaff in MAN, or consents to a dispense in SEMI."
+fza_ah64_flare:
+  name: Flare / Emergency Dispense
+  group: Countermeasures
+  keys: [X]
+  desc: "British equipment: fires a pair of flares in MAN, or the emergency program in SEMI and AUTO."
+fza_ah64_radialMenu:
+  name: Radial Menu
+  group: Radial menu
+  desc: Opens the sensor radial menu. In a sub menu goes back; in the top menu closes it.
+fza_ah64_radialUp:
+  name: "Radial Menu: Up"
+  group: Radial menu
+  desc: Points the open radial menu at a sector; held there, selects it after the dwell time.
+fza_ah64_radialDown:
+  name: "Radial Menu: Down"
+  group: Radial menu
+  desc: As above.
+fza_ah64_radialLeft:
+  name: "Radial Menu: Left"
+  group: Radial menu
+  desc: As above.
+fza_ah64_radialRight:
+  name: "Radial Menu: Right"
+  group: Radial menu
+  desc: As above.
+fza_minigame_up:
+  name: "Minigame: Up"
+  group: MPD games
+  keys: [Up]
+fza_minigame_down:
+  name: "Minigame: Down"
+  group: MPD games
+  keys: [Down]
+fza_minigame_left:
+  name: "Minigame: Left"
+  group: MPD games
+  keys: [Left]
+fza_minigame_right:
+  name: "Minigame: Right"
+  group: MPD games
+  keys: [Right]
+fza_minigame_fire:
+  name: "Minigame: Fire"
+  group: MPD games
+  keys: [Enter]
+
+# Game controls the Apache takes over (standard Arma categories in Options > Controls)
+defaultAction:
+  name: Fire
+  group: Game controls
+  vanilla: true
+  desc: Fires the weapon actioned in your crew station.
+zoomIn:
+  name: Zoom in
+  group: Game controls
+  vanilla: true
+  desc: CPG. Steps the TADS field of view in.
+zoomOut:
+  name: Zoom out
+  group: Game controls
+  vanilla: true
+  desc: CPG. Steps the TADS field of view out.
+NightVision:
+  name: Night vision
+  group: Game controls
+  vanilla: true
+  desc: CPG. Cycles the TADS sensor and FLIR polarity.
+Headlights:
+  name: Lights
+  group: Game controls
+  vanilla: true
+  desc: Search light on or off.
