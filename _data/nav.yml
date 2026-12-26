@@ -1,46 +1,87 @@
-- title: UH-60M documentation
+- title: Getting Started
   icon: flag
   pages:
     - { title: Welcome, url: / }
-    - { title: Getting started, url: /guides/getting-started/ }
-    - { title: Initialisation document, url: /guides/initialisation-document/ }
-    - { title: Customisation, url: /guides/customisation/ }
-    - { title: Map list, url: /guides/map-list/ }
+    - { title: Installation, url: /getting-started/installation/ }
+    - { title: Controls and Bindings, url: /getting-started/controls/ }
+    - { title: Your First Flight, url: /getting-started/first-flight/ }
+    - { title: Addon Settings, url: /getting-started/settings/ }
+    - { title: FAQ and Troubleshooting, url: /getting-started/faq/ }
+    - { title: Glossary, url: /getting-started/glossary/ }
 
-- title: Engine startup
+- title: The Aircraft
   icon: heli
   pages:
-    - { title: Engine startup, url: /guides/engine-startup/ }
-    - { title: Startup, url: /guides/engine-startup/startup/ }
-    - { title: Shutdown, url: /guides/engine-startup/shutdown/ }
-    - { title: Rotor brake, auto start and cold start panel, url: /guides/engine-startup/rotor-brake-auto-start-and-cold-start-panel/ }
-    - { title: Notes, url: /guides/engine-startup/notes/ }
+    - { title: Variants and Customisation, url: /aircraft/variants/ }
+    - { title: Crew Stations, url: /aircraft/crew/ }
+    - { title: Cockpit Tour, url: /aircraft/cockpit/ }
+    - { title: Electrical, APU and Hydraulics, url: /aircraft/electrical/ }
+    - { title: Engines and Rotor, url: /aircraft/engines/ }
+    - { title: Fuel System, url: /aircraft/fuel/ }
+    - { title: Fire Protection, url: /aircraft/fire/ }
+    - { title: Lighting, url: /aircraft/lighting/ }
+    - { title: Damage and Failures, url: /aircraft/damage/ }
 
-- title: Displays and flight
+- title: Flying
+  icon: stick
+  pages:
+    - { title: HeliSim Flight Model, url: /flying/flight-model/ }
+    - { title: Flight Control Modes, url: /flying/flight-control/ }
+    - { title: Start-Up, url: /flying/startup/ }
+    - { title: Shutdown, url: /flying/shutdown/ }
+    - { title: Emergency Procedures, url: /flying/emergency/ }
+
+- title: Displays
   icon: mpd
   pages:
-    - { title: Multi Functional Displays, url: /guides/multi-functional-displays/ }
-    - { title: Primary Flight Display, url: /guides/multi-functional-displays/primary-flight-display/ }
-    - { title: EICAS, url: /guides/multi-functional-displays/engine-instrument-caution-advisory-system/ }
-    - { title: EICAS messages, url: /guides/multi-functional-displays/engine-instrument-caution-advisory-system/eicas-error-and-warning-messages/ }
-    - { title: Navigation Display, url: /guides/multi-functional-displays/navigation-display/ }
-    - { title: TAC Map, url: /guides/multi-functional-displays/tac-map/ }
-    - { title: JVMF, url: /guides/multi-functional-displays/joint-variable-message-format/ }
-    - { title: FLIR, url: /guides/multi-functional-displays/forward-looking-infrared-camera/ }
-    - { title: IVHMS, url: /guides/multi-functional-displays/integrated-vehicle-health-management-system/ }
-    - { title: CCFS, url: /guides/multi-functional-displays/crew-counter-fatigue-system/ }
-    - { title: Heads Up Display, url: /guides/heads-up-display/ }
-    - { title: Simple Flight Model Plus, url: /guides/simple-flight-model-plus/ }
-    - { title: Flight Director Panel, url: /guides/flight-director-panel/ }
-    - { title: Flight Managment System, url: /guides/flight-managment-system/ }
+    - { title: Using the MFDs, url: /displays/mfd/ }
+    - { title: PFD, url: /displays/mfd/pfd/ }
+    - { title: EICAS, url: /displays/mfd/eicas/ }
+    - { title: EICAS Messages, url: /displays/mfd/eicas-messages/ }
+    - { title: ND, url: /displays/mfd/nd/ }
+    - { title: TAC Map, url: /displays/mfd/tac/ }
+    - { title: JVMF, url: /displays/mfd/jvmf/ }
+    - { title: FLIR, url: /displays/mfd/flir/ }
+    - { title: IVHMS, url: /displays/mfd/ivhms/ }
+    - { title: CCFS, url: /displays/mfd/ccfs/ }
+    - { title: Flight Management System, url: /displays/fms/ }
+    - { title: Helmet Display, url: /displays/hmd/ }
 
-- title: Framework
-  icon: code
+- title: Sensors and Targeting
+  icon: target
   pages:
-    - { title: Framework documentation, url: /framework/framework-documentation/ }
+    - { title: FLIR, url: /targeting/flir/ }
+    - { title: Night Vision, url: /targeting/nvs/ }
+    - { title: Laser, url: /targeting/laser/ }
+
+- title: Weapons
+  icon: missile
+  pages:
+    - { title: Master Arm and Weapon Selection, url: /weapons/arming/ }
+    - { title: M230 Cannon, url: /weapons/cannon/ }
+    - { title: Hydra 70 Rockets, url: /weapons/rockets/ }
+    - { title: AGM-114 Hellfire, url: /weapons/hellfire/ }
+    - { title: Door Guns, url: /weapons/doorguns/ }
+    - { title: Survivability, url: /weapons/ase/ }
+
+- title: Navigation and Missions
+  icon: map
+  pages:
+    - { title: Points and Routes, url: /mission/points/ }
+    - { title: Hoist, Rescue and Cargo, url: /mission/hoist/ }
+    - { title: Rearm and Refuel, url: /mission/rearm/ }
+    - { title: For Mission Makers, url: /mission/editor/ }
+    - { title: Compatibility, url: /mission/compatibility/ }
 
 - title: Reference
   icon: book
   pages:
+    - { title: Keybind Reference, url: /reference/keybinds/ }
+    - { title: What's New in 0.8, url: /reference/whats-new/ }
     - { title: Changelog, url: /reference/changelog/ }
-    - { title: Contributing to the documentation, url: /reference/contributing/ }
+    - { title: Contributing to the Docs, url: /reference/contributing/ }
+
+- title: Developers
+  icon: code
+  pages:
+    - { title: Framework Documentation, url: /developer/framework/ }

@@ -1,10 +1,4 @@
-/* AH-64D Field Manual */
-
-@font-face {
-  font-family: "BMKApacheFont";
-  src: url("../fonts/BMKApacheFont.ttf") format("truetype");
-  font-display: swap;
-}
+/* H-60 Field Manual */
 
 @font-face {
   font-family: "Helvetica Black Condensed";
@@ -18,7 +12,7 @@
   --font-body: "Helvetica Black Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
   --font-head: "Helvetica Black Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
-  --font-mpd: "BMKApacheFont", var(--font-mono);
+  --font-mpd: var(--font-mono);
   --top: 58px;
   --side: 280px;
   --toc: 230px;
@@ -245,7 +239,7 @@ img.sym { display: inline-block; width: 58px; height: 58px; padding: 3px; vertic
 
 .seat { display: inline-block; font: 700 12px/1 var(--font-head); letter-spacing: .14em; padding: 5px 8px 4px; border-radius: 4px; border: 1px solid var(--line-2); color: var(--muted); }
 .seat-plt { color: var(--blue); border-color: color-mix(in srgb, var(--blue) 50%, transparent); }
-.seat-cpg { color: var(--amber); border-color: color-mix(in srgb, var(--amber) 50%, transparent); }
+.seat-cpg, .seat-cplt { color: var(--amber); border-color: color-mix(in srgb, var(--amber) 50%, transparent); }
 code.seat { font-family: var(--font-head); }
 
 /* key bindings */

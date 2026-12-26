@@ -1,5 +1,5 @@
 ---
-title: Contributing to the documentation
+title: Contributing to the Documentation
 lead: How to improve the UH-60M Black Hawk field manual.
 keywords: [contributing, documentation, jekyll, markdown, figures, pull request]
 ---
@@ -8,7 +8,7 @@ This repository contains the documentation for the UH-60M Black Hawk Official
 Project mod for Arma 3. Documentation changes are welcome, including
 corrections, clarifications, new procedures, and improved illustrations.
 
-## Contribution workflow
+## Contribution Workflow
 
 1. Fork the [documentation repository]({{ site.links.docs_repo }}).
 2. Create a branch for your change.
@@ -20,7 +20,7 @@ Use the [issue tracker]({{ site.links.issues }}) for errors, missing
 information, or proposed documentation work. Use [Discord]({{ site.links.discord
 }}) for questions that need discussion before you begin.
 
-## What to write
+## What to Write
 
 - Describe the current UH-60M mod, not an earlier version or another aircraft.
 - Write for players and crew members. Prefer clear instructions and short
@@ -32,12 +32,12 @@ information, or proposed documentation work. Use [Discord]({{ site.links.discord
 - Keep unrelated wording, formatting, and site changes out of a focused pull
   request.
 
-## Where content belongs
+## Where Content Belongs
 
 | Content | Location |
 | --- | --- |
-| Player guides and procedures | `guides/` |
-| Shared vehicle or scripting framework | `framework/` |
+| Player pages, one folder per menu category | `getting-started/`, `aircraft/`, `flying/`, `displays/`, `targeting/`, `weapons/`, `mission/` |
+| Developer and framework documentation | `developer/` |
 | Changelogs and stable reference material | `reference/` |
 | Navigation entries | `_data/nav.yml` |
 | Figure specifications | `_data/figures/` |
@@ -49,7 +49,7 @@ Pages normally use the directory that matches their navigation section. New
 pages must be added to `_data/nav.yml`; creating a Markdown file alone does not
 add it to the site menu.
 
-## Writing a page
+## Writing a Page
 
 Each Markdown page begins with YAML front matter:
 
@@ -64,7 +64,7 @@ Use the existing pages in the same section as examples. Link to other pages
 and images with `relative_url` so links work both locally and on GitHub Pages:
 
 ```liquid
-[Startup]({{ '/guides/engine-startup/startup/' | relative_url }})
+[Startup]({{ '/flying/startup/' | relative_url }})
 <img src="{{ '/images/example.png' | relative_url }}" alt="Description">
 ```
 
@@ -113,7 +113,7 @@ Review the generated SVG when changing a figure. Confirm that the figure
 renders, callout lines point to the intended controls, and the marker numbers
 match the legend.
 
-## Building the site locally
+## Building the Site Locally
 
 The project uses Ruby, Bundler, and Jekyll. Install the Ruby version supported
 by the `Gemfile`, then run:
@@ -141,7 +141,7 @@ The Docker server is available at <http://localhost:4000>. Stop it with:
 docker compose down
 ```
 
-## Checks before opening a pull request
+## Checks Before Opening a Pull Request
 
 Run the site build:
 
@@ -168,7 +168,7 @@ GitHub Actions runs the Jekyll build for pushes and pull requests targeting
 `master`. A pull request should pass that build before it is considered ready
 for review.
 
-## Pull requests
+## Pull Requests
 
 Describe the user-facing result in the pull-request summary. Include the
 affected pages, explain any behavior or terminology decision, and report the

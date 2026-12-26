@@ -9,86 +9,90 @@ body_class: home-page
 <section class="hero">
   <div class="hero-k">Arma 3 · Official Project · UH-60M Black Hawk</div>
   <h1>UH-60M Black Hawk</h1>
-  <p>The field manual for the Hatchet Team's UH-60M Black Hawk. Learn the aircraft, configure your crew, and operate every major system in the cockpit.</p>
+  <p>The field manual for the Hatchet H-60 pack. Learn the aircraft, configure your crew, and operate every major system in the cockpit.</p>
   <div class="hero-cta">
-    <a class="btn btn-primary" href="{{ '/guides/getting-started/' | relative_url }}">Getting started</a>
-    <a class="btn btn-ghost" href="{{ '/guides/initialisation-document/' | relative_url }}">Initialisation document</a>
+    <a class="btn btn-primary" href="{{ '/getting-started/installation/' | relative_url }}">Getting Started</a>
+    <a class="btn btn-ghost" href="{{ '/mission/editor/' | relative_url }}">For Mission Makers</a>
     <a class="btn btn-ghost" href="{{ site.links.github }}">GitHub</a>
     <a class="btn btn-ghost" href="{{ site.links.discord }}">Discord</a>
   </div>
 </section>
 
 <section class="home-sec">
-  <h2>Before you fly</h2>
+  <h2>Before You Fly</h2>
   <p>Install the required software and configure the aircraft before starting your first mission.</p>
   <div class="req">
-    <a href="{{ site.links.steam }}">UH-60M Black Hawk<span>Download the latest mod from the Steam Workshop.</span></a>
-    <a href="{{ '/guides/getting-started/' | relative_url }}">Required dependencies<span>Review the dependencies and installation checklist.</span></a>
-    <a href="{{ '/guides/initialisation-document/' | relative_url }}">Initialisation<span>Set up the aircraft and crew interaction systems.</span></a>
+    <a href="{{ site.links.steam }}">Hatchet H-60 Pack<span>Subscribe on the Steam Workshop.</span></a>
+    <a href="{{ '/getting-started/installation/' | relative_url }}">Required Dependencies<span>Review the dependencies and installation checklist.</span></a>
+    <a href="{{ '/mission/editor/' | relative_url }}">For Mission Makers<span>Classnames, per-aircraft setup and supported maps.</span></a>
   </div>
 </section>
 
 <section class="home-sec">
-  <h2>Quick links</h2>
+  <h2>Quick Links</h2>
   <p>Jump directly to the procedures most pilots need first.</p>
   <div class="cards">
-    <a class="card" href="{{ '/guides/engine-startup/startup/' | relative_url }}">
-      <span class="card-k">01 / START</span><span class="card-t">Engine startup</span>
+    <a class="card" href="{{ '/flying/startup/' | relative_url }}">
+      <span class="card-k">01 / START</span><span class="card-t">Engine Start-Up</span>
       <span class="card-d">Follow the startup sequence and bring the aircraft online.</span>
     </a>
-    <a class="card" href="{{ '/guides/engine-startup/shutdown/' | relative_url }}">
+    <a class="card" href="{{ '/flying/shutdown/' | relative_url }}">
       <span class="card-k">02 / STOP</span><span class="card-t">Shutdown</span>
       <span class="card-d">Secure the aircraft and shut down safely after landing.</span>
     </a>
-    <a class="card" href="{{ '/guides/simple-flight-model-plus/' | relative_url }}">
-      <span class="card-k">03 / FLY</span><span class="card-t">First flight</span>
-      <span class="card-d">Understand the flight model and the fundamentals of handling the helicopter.</span>
+    <a class="card" href="{{ '/flying/flight-model/' | relative_url }}">
+      <span class="card-k">03 / FLY</span><span class="card-t">HeliSim Flight Model</span>
+      <span class="card-d">How the aircraft flies on HeliSim, and how to set up your controls.</span>
     </a>
-    <a class="card" href="{{ '/guides/customisation/' | relative_url }}">
-      <span class="card-k">04 / CONFIG</span><span class="card-t">Controls &amp; customisation</span>
-      <span class="card-d">Configure doors, systems, flight model options, and crew preferences.</span>
+    <a class="card" href="{{ '/aircraft/variants/' | relative_url }}">
+      <span class="card-k">04 / CONFIG</span><span class="card-t">Variants and Customisation</span>
+      <span class="card-d">Liveries, markings, doors and attachable equipment.</span>
     </a>
-    <a class="card" href="{{ '/guides/map-list/' | relative_url }}">
-      <span class="card-k">05 / REFERENCE</span><span class="card-t">Map list</span>
-      <span class="card-d">Check supported maps and terrain-specific information.</span>
+    <a class="card" href="{{ '/weapons/arming/' | relative_url }}">
+      <span class="card-k">05 / FIGHT</span><span class="card-t">Weapons</span>
+      <span class="card-d">Rockets, Hellfires, the M230 and the door guns.</span>
+    </a>
+    <a class="card" href="{{ '/mission/hoist/' | relative_url }}">
+      <span class="card-k">06 / CREW</span><span class="card-t">Hoist, Rescue and Cargo</span>
+      <span class="card-d">Seats, the rescue hoist and the hoist operator.</span>
     </a>
   </div>
 </section>
 
 <section class="home-sec">
-  <h2>Aircraft systems</h2>
+  <h2>Aircraft Systems</h2>
   <p>Explore the displays and systems that make up the UH-60M cockpit.</p>
   <div class="cards">
-    <a class="card" href="{{ '/guides/multi-functional-displays/primary-flight-display/' | relative_url }}"><span class="card-k">DISPLAY</span><span class="card-t">Primary Flight Display</span><span class="card-d">Flight instruments, compass modes, and hover symbology.</span></a>
-    <a class="card" href="{{ '/guides/multi-functional-displays/navigation-display/' | relative_url }}"><span class="card-k">DISPLAY</span><span class="card-t">Navigation Display</span><span class="card-d">Tactical navigation, waypoints, and aircraft contacts.</span></a>
-    <a class="card" href="{{ '/guides/multi-functional-displays/engine-instrument-caution-advisory-system/' | relative_url }}"><span class="card-k">DISPLAY</span><span class="card-t">EICAS</span><span class="card-d">Engine instruments, cautions, advisories, and warnings.</span></a>
-    <a class="card" href="{{ '/guides/heads-up-display/' | relative_url }}"><span class="card-k">DISPLAY</span><span class="card-t">Heads Up Display</span><span class="card-d">Essential flight and weapon information in the pilot's view.</span></a>
-    <a class="card" href="{{ '/guides/multi-functional-displays/forward-looking-infrared-camera/' | relative_url }}"><span class="card-k">SENSOR</span><span class="card-t">FLIR</span><span class="card-d">Operate the forward-looking infrared camera and laser systems.</span></a>
-    <a class="card" href="{{ '/guides/multi-functional-displays/tac-map/' | relative_url }}"><span class="card-k">NAVIGATION</span><span class="card-t">TAC Map</span><span class="card-d">Use the tactical map, markers, and battlefield information.</span></a>
-    <a class="card" href="{{ '/guides/flight-managment-system/' | relative_url }}"><span class="card-k">SYSTEM</span><span class="card-t">Flight Management System</span><span class="card-d">Manage navigation, aircraft data, and mission information.</span></a>
-    <a class="card" href="{{ '/guides/flight-director-panel/' | relative_url }}"><span class="card-k">SYSTEM</span><span class="card-t">Flight Director</span><span class="card-d">Set guidance modes and assist the crew during flight.</span></a>
-    <a class="card" href="{{ '/guides/multi-functional-displays/integrated-vehicle-health-management-system/' | relative_url }}"><span class="card-k">SYSTEM</span><span class="card-t">IVHMS</span><span class="card-d">Monitor aircraft health and identify system faults.</span></a>
-    <a class="card" href="{{ '/guides/multi-functional-displays/crew-counter-fatigue-system/' | relative_url }}"><span class="card-k">SYSTEM</span><span class="card-t">CCFS</span><span class="card-d">Manage crew fatigue and mission endurance.</span></a>
+    <a class="card" href="{{ '/displays/mfd/pfd/' | relative_url }}"><span class="card-k">DISPLAY</span><span class="card-t">Primary Flight Display</span><span class="card-d">Flight instruments, compass modes, and hover symbology.</span></a>
+    <a class="card" href="{{ '/displays/mfd/nd/' | relative_url }}"><span class="card-k">DISPLAY</span><span class="card-t">Navigation Display</span><span class="card-d">Tactical navigation, waypoints, and aircraft contacts.</span></a>
+    <a class="card" href="{{ '/displays/mfd/eicas/' | relative_url }}"><span class="card-k">DISPLAY</span><span class="card-t">EICAS</span><span class="card-d">Engine instruments, cautions, advisories, and warnings.</span></a>
+    <a class="card" href="{{ '/displays/hmd/' | relative_url }}"><span class="card-k">DISPLAY</span><span class="card-t">Helmet Display</span><span class="card-d">Essential flight and weapon information in the pilot's view.</span></a>
+    <a class="card" href="{{ '/targeting/flir/' | relative_url }}"><span class="card-k">SENSOR</span><span class="card-t">FLIR</span><span class="card-d">Operate the forward-looking infrared camera and laser systems.</span></a>
+    <a class="card" href="{{ '/displays/mfd/tac/' | relative_url }}"><span class="card-k">NAVIGATION</span><span class="card-t">TAC Map</span><span class="card-d">Use the tactical map, markers, and battlefield information.</span></a>
+    <a class="card" href="{{ '/displays/fms/' | relative_url }}"><span class="card-k">SYSTEM</span><span class="card-t">Flight Management System</span><span class="card-d">Manage navigation, aircraft data, and mission information.</span></a>
+    <a class="card" href="{{ '/flying/flight-control/' | relative_url }}"><span class="card-k">SYSTEM</span><span class="card-t">Flight Director</span><span class="card-d">Set guidance modes and assist the crew during flight.</span></a>
+    <a class="card" href="{{ '/displays/mfd/ivhms/' | relative_url }}"><span class="card-k">SYSTEM</span><span class="card-t">IVHMS</span><span class="card-d">Monitor aircraft health and identify system faults.</span></a>
+    <a class="card" href="{{ '/displays/mfd/ccfs/' | relative_url }}"><span class="card-k">SYSTEM</span><span class="card-t">CCFS</span><span class="card-d">Manage crew fatigue and mission endurance.</span></a>
   </div>
 </section>
 
 <section class="home-sec">
-  <h2>Hatchet framework</h2>
+  <h2>Hatchet Framework</h2>
   <p>The framework provides the common systems and configuration used across Hatchet vehicles.</p>
   <div class="cards">
-    <a class="card" href="{{ '/framework/framework-documentation/' | relative_url }}">
-      <span class="card-k">FRAMEWORK</span><span class="card-t">Framework documentation</span>
+    <a class="card" href="{{ '/developer/framework/' | relative_url }}">
+      <span class="card-k">FRAMEWORK</span><span class="card-t">Framework Documentation</span>
       <span class="card-d">Read the framework reference and understand shared vehicle functionality.</span>
     </a>
   </div>
 </section>
 
 <section class="home-sec">
-  <h2>Help and feedback</h2>
+  <h2>Help and Feedback</h2>
   <p>Need help, found an issue, or want to contribute? Reach the team through the links below.</p>
   <div class="req">
     <a href="{{ site.links.discord }}">Join the Discord<span>Ask questions and get help from the community.</span></a>
-    <a href="{{ site.links.github }}">GitHub repository<span>Browse the source and contribute improvements.</span></a>
-    <a href="{{ site.links.issues }}">Report an issue<span>Submit a reproducible bug report or documentation fix.</span></a>
+    <a href="{{ site.links.github }}">GitHub Repository<span>Browse the source and contribute improvements.</span></a>
+    <a href="{{ site.links.issues }}">Report an Issue<span>Submit a reproducible bug report or documentation fix.</span></a>
   </div>
 </section>
