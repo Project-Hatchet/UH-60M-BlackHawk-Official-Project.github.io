@@ -1,8 +1,8 @@
 GEM
   remote: https://rubygems.org/
   specs:
-    addressable (2.8.0)
-      public_suffix (>= 2.0.2, < 5.0)
+    addressable (2.10.0)
+      public_suffix (>= 2.0.2, < 8.0)
     async (2.24.0)
       console (~> 1.29)
       fiber-annotation
@@ -91,7 +91,7 @@ GEM
       racc (~> 1.4)
     pathutil (0.16.2)
       forwardable-extended (~> 2.6)
-    public_suffix (4.0.6)
+    public_suffix (7.1.0)
     racc (1.8.1)
     rainbow (3.0.0)
     rb-fsevent (0.11.0)
