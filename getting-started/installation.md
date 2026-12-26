@@ -1,66 +1,91 @@
 ---
 title: Installation
-lead: Required and optional mods, installation from the Steam Workshop or a GitHub release, and verification.
-keywords: [install, workshop, dependencies, cba, ace, hatchet, helisim, launcher, requirements]
-redirect_from:
-  - /mod-Information.html
+lead: "Required and optional mods, the two Steam Workshop items, and how to check that the Hatchet H-60 is loaded."
+keywords: [install, installation, workshop, requirements, dependencies, cba, ace, hatchet framework, helisim, acre, launcher, development branch, upgrade, 0.8.0]
 ---
+
+This page describes release 0.8.0.
 
 ## Requirements {#requirements}
 
-The AH-64D mod requires four other mods. All five must be loaded on every client and on the server.
+The Hatchet H-60 needs four other mods. Load all five on every client and on the server, each at its latest version.
 
-| Mod | Function |
+| Mod | What It Does for the H-60 |
 |---|---|
-| [CBA_A3](https://steamcommunity.com/workshop/filedetails/?id=450814997), version 3.16 or later | Addon settings, key bindings and the event system |
-| [ACE3](https://steamcommunity.com/workshop/filedetails/?id=463939057) | Laser codes, Hellfire guidance and the rearm framework |
-| [Hatchet Interaction Framework](https://steamcommunity.com/workshop/filedetails/?id=2941986336) | The cockpit cursor, for operating switches and buttons |
-| HeliSim Core, version 1.6.0 or later: [BradMick's HeliSim Dev Branch](https://steamcommunity.com/workshop/filedetails/?id=3855063970) until 1.6.0 is released as [BradMick's HeliSim](https://steamcommunity.com/workshop/filedetails/?id=3806917476) | The flight model and aircraft systems: engines, electrical, hydraulics, fuel, rotor, wheels |
-| **AH-64D Apache Longbow** | This mod |
+| [CBA A3](https://steamcommunity.com/sharedfiles/filedetails/?id=450814997) | Addon settings and the event system |
+| [ACE3](https://steamcommunity.com/sharedfiles/filedetails/?id=463939057) | The interaction menu, laser codes, fast roping and carrying parts |
+| [Hatchet Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=2941986336) | The clickable cockpit: the cursor, the labels and the switch animations |
+| [BradMick's HeliSim](https://steamcommunity.com/sharedfiles/filedetails/?id=3806917476) (HeliSim Core), version 1.6.1 or later | The flight model and the aircraft systems: engines, rotor, fuel, hydraulics, electrics and wheels |
+| **Hatchet H-60** | This mod |
+
+> The H-60 flies on HeliSim only. Arma's Advanced and Standard flight models are not used.
+{: .note}
 
 ### Optional
 
-| Mod | Function |
+| Mod | What It Adds |
 |---|---|
-| [A3 Thermal Improvement](https://steamcommunity.com/workshop/filedetails/?id=2041057379) | Improved thermal imagery; the TADS FLIR uses its image when loaded |
-| [Zeus Enhanced](https://steamcommunity.com/workshop/filedetails/?id=1779063631) | Zeus editing of the aircraft's loadout and pylons |
-| RHS, CUP, Pook's SAM Pack, PRACS | Built-in compatibility: their vehicles are classified by the radar and the threat warning receivers. See [Compatibility]({{ '/mission/compatibility/' | relative_url }}) |
+| ACRE2 | Radio support for the aircraft. The H-60's ACRE2 addon loads by itself when ACRE2 is running, and is skipped when it is not. |
+| Arma 3 Creator DLC: Reaction Forces | A small compatibility addon for the MH-60M and the MH-60M DAP. It loads by itself when the DLC is loaded. |
+
+See [Compatibility]({{ '/mission/compatibility/' | relative_url }}) for more on how the H-60 works with other mods.
 
 ## Steam Workshop
 
-1. Subscribe to the [AH-64D Apache Longbow]({{ site.links.steam }}) on the Workshop, and accept the required mods when Steam offers them.
-2. Arma 3 launcher – Under **Mods**, select all five mods.
+The mod is distributed on the Steam Workshop as two items.
+
+| Item | Use It When |
+|---|---|
+| [Stable version]({{ site.links.steam }}) | You want the released version. Most players and units want this one. |
+| [Development branch](https://steamcommunity.com/sharedfiles/filedetails/?id=3071155671) | You want to test builds before release. It changes often and can break. |
+
+Load only one of the two at a time.
+
+1. Subscribe to the [Stable version]({{ site.links.steam }}), and accept the required mods when Steam offers them.
+2. In the Arma 3 launcher, under **Mods**, tick all five mods.
 3. Start the game.
 {: .steps}
 
-## GitHub releases
-
-Each release on [GitHub]({{ site.links.github }}/releases) is a zip containing `@AH-64D Apache Longbow`.
-
-1. Unzip the release outside the Arma installation folder.
-2. Launcher – **Mods → … → Add watched folder** (or **Add local mod**), and select the unzipped folder.
-3. Install the four required mods separately; the launcher does not resolve dependencies for a local mod.
-{: .steps}
-
-> Development builds from the source repository can be incomplete; Workshop or GitHub releases are used for normal operation.
-{: .note}
+Questions and bug reports go to the [Project Hatchet Discord]({{ site.links.discord }}).
 
 ## Verification
 
-1. Eden editor – Open on any map.
-2. Place the **AH-64D BLOCK I** from **BLUFOR → AH-64D Official Project → Helicopters**.
-3. Set the player as pilot; **Play Scenario**.
-4. The introduction pop-up is displayed on first entry. The cockpit is dark with the battery off; the aircraft starts cold.
+1. Open the Eden editor on any map.
+2. Place a **UH-60M Blackhawk** from **BLUFOR > NATO > Hatchet H-60**.
+3. Make yourself the pilot and press **Play Scenario**.
+4. The top left of the screen shows "Press ... For Help" with your **Help Mode** key (<kbd>Left Ctrl</kbd>+<kbd>H</kbd> by default).
+5. Look at a switch on the upper console. A marker and the name of the switch appear on it.
 {: .steps}
 
-If the aircraft is not listed in the editor, a required mod is not loaded. If the aircraft sits on the ground without its suspension, HeliSim Core is older than 1.6.0. If cockpit controls do not respond, the Hatchet Interaction Framework is not loaded or its **Interact** binding is not set; see [Controls and bindings]({{ '/getting-started/controls/' | relative_url }}).
+The aircraft is cold when it is placed: everything off, the rotor stopped, the parking brake set and the tail wheel locked.
 
-## In-game manual
+| What You See | Cause |
+|---|---|
+| The aircraft is not in the editor list | A required mod is not loaded. |
+| No marker or name appears on the cockpit controls | The Hatchet Framework is not loaded, you are in third-person view, or the labels need a rebuild. See [Controls and Bindings]({{ '/getting-started/controls/' | relative_url }}#cockpit). |
+| The keys do not move the flight controls | The flight controls are HeliSim's own binds. See [Controls and Bindings]({{ '/getting-started/controls/' | relative_url }}#flight-controls). |
 
-This manual is built into the mod, as it was at the mod's release, and works offline. It opens from the **AH-64 Misc → Manual** entry in the ACE interaction and self-interaction menus of the aircraft, with an entry for each section and page.
+Next, set up your controls: [Controls and Bindings]({{ '/getting-started/controls/' | relative_url }}).
+
+## Upgrading from 0.7.x {#upgrading}
+
+Release 0.8.0 changed a lot under the surface. Read this before your first flight.
+
+- Every identifier moved from `vtx` to `hct`: classnames, functions, settings, keybinds and addon names. Missions made with older versions keep working through hidden aliases.
+- Your H-60 addon settings and keybinds reset to their defaults once. Set them again.
+- Bind these again: the parking brake, the tail wheel lock, **Help Mode** and the FLIR **Copilot Camera**. All H-60 keybinds are now in the game's own controls menu. See [Controls and Bindings]({{ '/getting-started/controls/' | relative_url }}).
+- The editor, Zeus and Addon Options categories are now named **Hatchet H-60**.
+- The old flight models are gone. The aircraft flies on HeliSim only.
+- Simple Startup is gone. You start the aircraft from the cockpit. See [Start-Up]({{ '/flying/startup/' | relative_url }}).
+- The MH-60M DAP MLASS variant is retired. A mission that placed one gets a regular MH-60M DAP.
+
+The player-facing summary is in [What's New in 0.8]({{ '/reference/whats-new/' | relative_url }}), and the full list is in the [Changelog]({{ '/reference/changelog/' | relative_url }}).
 
 ## Multiplayer
 
-Every client and the server require the same versions of all five mods.
+Every client and the server need the same versions of all five mods.
 
-The aircraft verifies its own files when spawned. If its PBOs are not all from the same build (an incomplete update, files from two versions, a missing PBO), the `VERS MISM`{: .mpd} advisory is displayed and the [VERS page]({{ '/displays/mpd/dms/' | relative_url }}#ver) lists the affected PBOs. The files are verified in Steam, or the release is reinstalled.
+> Server admins: the PBO set and the file names changed in 0.8.0. Delete the old mod folder and copy the new one whole. Do not copy the new files over the old folder.
+{: .warning}
+
+Some settings are the same for every player and are taken from the server. They are marked on the [Addon Settings]({{ '/getting-started/settings/' | relative_url }}) page.

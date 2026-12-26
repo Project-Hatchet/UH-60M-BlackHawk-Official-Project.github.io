@@ -1,99 +1,87 @@
-- title: Getting started
+- title: Getting Started
   icon: flag
   pages:
     - { title: Welcome, url: / }
     - { title: Installation, url: /getting-started/installation/ }
-    - { title: Controls and bindings, url: /getting-started/controls/ }
-    - { title: Your first flight, url: /getting-started/first-flight/ }
-    - { title: Addon settings, url: /getting-started/settings/ }
-    - { title: FAQ and troubleshooting, url: /getting-started/faq/ }
+    - { title: Controls and Bindings, url: /getting-started/controls/ }
+    - { title: Your First Flight, url: /getting-started/first-flight/ }
+    - { title: Addon Settings, url: /getting-started/settings/ }
+    - { title: FAQ and Troubleshooting, url: /getting-started/faq/ }
     - { title: Glossary, url: /getting-started/glossary/ }
 
-- title: The aircraft
+- title: The Aircraft
   icon: heli
   pages:
-    - { title: Variants and customisation, url: /aircraft/variants/ }
-    - { title: Crew stations, url: /aircraft/crew/ }
-    - { title: Cockpit tour, url: /aircraft/cockpit/ }
-    - { title: Electrical, APU and hydraulics, url: /aircraft/electrical/ }
-    - { title: Engines and rotor, url: /aircraft/engines/ }
-    - { title: Fuel system, url: /aircraft/fuel/ }
-    - { title: Fire protection, url: /aircraft/fire/ }
+    - { title: Variants and Customisation, url: /aircraft/variants/ }
+    - { title: Crew Stations, url: /aircraft/crew/ }
+    - { title: Cockpit Tour, url: /aircraft/cockpit/ }
+    - { title: Electrical, APU and Hydraulics, url: /aircraft/electrical/ }
+    - { title: Engines and Rotor, url: /aircraft/engines/ }
+    - { title: Fuel System, url: /aircraft/fuel/ }
+    - { title: Fire Protection, url: /aircraft/fire/ }
     - { title: Lighting, url: /aircraft/lighting/ }
-    - { title: Damage and failures, url: /aircraft/damage/ }
+    - { title: Damage and Failures, url: /aircraft/damage/ }
 
 - title: Flying
   icon: stick
   pages:
-    - { title: HeliSim flight model, url: /flying/flight-model/ }
-    - { title: Flight control modes, url: /flying/flight-control/ }
-    - { title: Start-up, url: /flying/startup/ }
+    - { title: HeliSim Flight Model, url: /flying/flight-model/ }
+    - { title: Flight Control Modes, url: /flying/flight-control/ }
+    - { title: Start-Up, url: /flying/startup/ }
     - { title: Shutdown, url: /flying/shutdown/ }
-    - { title: Emergency procedures, url: /flying/emergency/ }
+    - { title: Emergency Procedures, url: /flying/emergency/ }
 
 - title: Displays
   icon: mpd
   pages:
-    - { title: Using the MPDs, url: /displays/mpd/ }
-    - { title: MENU, url: /displays/mpd/menu/ }
-    - { title: FLT, url: /displays/mpd/flt/ }
-    - { title: ENG, url: /displays/mpd/eng/ }
-    - { title: FUEL, url: /displays/mpd/fuel/ }
-    - { title: PERF, url: /displays/mpd/perf/ }
-    - { title: UTIL, url: /displays/mpd/util/ }
-    - { title: WCA, url: /displays/mpd/wca/ }
-    - { title: TSD, url: /displays/mpd/tsd/ }
-    - { title: WPN, url: /displays/mpd/wpn/ }
-    - { title: FCR, url: /displays/mpd/fcr/ }
-    - { title: ASE, url: /displays/mpd/ase/ }
-    - { title: VIDEO, url: /displays/mpd/video/ }
-    - { title: DMS, url: /displays/mpd/dms/ }
-    - { title: Laser codes, url: /displays/mpd/code/ }
-    - { title: MPD games, url: /displays/mpd/games/ }
-    - { title: Up-front display, url: /displays/ufd/ }
-    - { title: Keyboard unit, url: /displays/ku/ }
-    - { title: IHADSS, url: /displays/ihadss/ }
+    - { title: Using the MFDs, url: /displays/mfd/ }
+    - { title: PFD, url: /displays/mfd/pfd/ }
+    - { title: EICAS, url: /displays/mfd/eicas/ }
+    - { title: EICAS Messages, url: /displays/mfd/eicas-messages/ }
+    - { title: ND, url: /displays/mfd/nd/ }
+    - { title: TAC Map, url: /displays/mfd/tac/ }
+    - { title: JVMF, url: /displays/mfd/jvmf/ }
+    - { title: FLIR, url: /displays/mfd/flir/ }
+    - { title: IVHMS, url: /displays/mfd/ivhms/ }
+    - { title: CCFS, url: /displays/mfd/ccfs/ }
+    - { title: Flight Management System, url: /displays/fms/ }
+    - { title: Helmet Display, url: /displays/hmd/ }
 
-- title: Sensors and targeting
+- title: Sensors and Targeting
   icon: target
   pages:
-    - { title: Sights and acquisition, url: /targeting/sights/ }
-    - { title: TADS, url: /targeting/tads/ }
-    - { title: Night vision (PNVS), url: /targeting/nvs/ }
-    - { title: Fire control radar, url: /targeting/fcr/ }
+    - { title: FLIR, url: /targeting/flir/ }
+    - { title: Night Vision, url: /targeting/nvs/ }
     - { title: Laser, url: /targeting/laser/ }
-    - { title: Radial menu, url: /targeting/radial/ }
 
 - title: Weapons
   icon: missile
   pages:
-    - { title: Weapon action switch, url: /weapons/was/ }
-    - { title: M230 cannon, url: /weapons/cannon/ }
-    - { title: Hydra 70 rockets, url: /weapons/rockets/ }
+    - { title: Master Arm and Weapon Selection, url: /weapons/arming/ }
+    - { title: M230 Cannon, url: /weapons/cannon/ }
+    - { title: Hydra 70 Rockets, url: /weapons/rockets/ }
     - { title: AGM-114 Hellfire, url: /weapons/hellfire/ }
-    - { title: Survivability (ASE), url: /weapons/ase/ }
+    - { title: Door Guns, url: /weapons/doorguns/ }
+    - { title: Survivability, url: /weapons/ase/ }
 
-- title: Navigation and missions
+- title: Navigation and Missions
   icon: map
   pages:
-    - { title: Points and routes, url: /mission/points/ }
-    - { title: Mission planner, url: /mission/planner/ }
-    - { title: Rearm and refuel, url: /mission/rearm/ }
-    - { title: For mission makers, url: /mission/editor/ }
+    - { title: Points and Routes, url: /mission/points/ }
+    - { title: Hoist, Rescue and Cargo, url: /mission/hoist/ }
+    - { title: Rearm and Refuel, url: /mission/rearm/ }
+    - { title: For Mission Makers, url: /mission/editor/ }
     - { title: Compatibility, url: /mission/compatibility/ }
 
 - title: Reference
   icon: book
   pages:
-    - { title: Keybind reference, url: /reference/keybinds/ }
-    - { title: What's new in 3.0, url: /reference/whats-new/ }
-    - { title: Changelogs, url: /reference/changelogs/ }
-    - { title: Contributing to the docs, url: /reference/contributing/ }
+    - { title: Keybind Reference, url: /reference/keybinds/ }
+    - { title: What's New in 0.8, url: /reference/whats-new/ }
+    - { title: Changelog, url: /reference/changelog/ }
+    - { title: Contributing to the Docs, url: /reference/contributing/ }
 
-- title: Developers (archive)
+- title: Developers
   icon: code
   pages:
-    - { title: Coding guidelines, url: /developer/guidelines/ }
-    - { title: Helper scripts, url: /developer/helper-scripts/ }
-    - { title: MPD system (2.x), url: /developer/mpds/ }
-    - { title: Engine control (2.x), url: /developer/engines/ }
+    - { title: Framework Documentation, url: /developer/framework/ }

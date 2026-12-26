@@ -1,126 +1,99 @@
 ---
 title: AGM-114 Hellfire
-lead: Laser-guided (SAL) and radar-guided (RF) Hellfire missiles — types, missile mode, trajectories, engagement sequences and messages.
-keywords: [hellfire, agm-114, missile, sal, rf, laser, radar, lobl, loal, trajectory, direct, lo, hi, mode, norm, man, ripl, channel, code, align, handoff, hf tof, lase trgt, swarm]
-seats: [PLT, CPG]
-redirect_from:
-  - /weapons-hellfire.html
-  - /weapons-ammo-hellfires.html
+lead: "The laser-guided AGM-114K and AGM-114N on the MH-60M DAP: missile types, channels, trajectories and the launch procedures."
+keywords: [hellfire, agm-114, agm-114k, agm-114n, missile, laser, sal, pri chan, alt chan, traj, trajectory, lo, dir, hi, hf tof, channel, code, fire missile]
+seats: [PLT, CPLT]
 ---
 
 ## Types
 
-| Missile | Guidance | Warhead |
-|---|---|---|
-| AGM-114K | Laser (SAL2) | Anti-armor |
-| AGM-114K2A | Laser (SAL2) | Anti-armor, with a blast-fragmentation sleeve for personnel and soft targets |
-| AGM-114N | Laser (SAL2) | Blast, for structures, bunkers and personnel; see [AGM-114N blast](#blast) |
-| AGM-114FA | Laser (SAL1) | Earlier seeker, with a blast-fragmentation sleeve |
-| AGM-114L | Radar (RF) | Anti-armor, fire-and-forget; requires the [fire control radar]({{ '/targeting/fcr/' | relative_url }}) or a TADS handover |
+| Missile | Guidance | Name in the Loadout Menu |
+| --- | --- | --- |
+| AGM-114K | Laser | 4x AGM-114K [H60] |
+| AGM-114N | Laser | 4x AGM-114N [H60] |
 
-Missiles are carried on four-rail M299 launchers. The missile type is selected with `R1`{: .vab} TYPE (SAL or RF) and, for laser missiles, `L3`{: .vab} SAL SEL on the [WPN page]({{ '/displays/mpd/wpn/' | relative_url }}).
+Only the MH-60M DAP carries the Hellfire. A rack holds four missiles and goes on either pylon. See [Pylon Loadouts]({{ '/weapons/arming/' | relative_url }}#loadouts).
 
-## Missile mode {#modes}
+Both missiles are guided by laser only. They use the ACE missile guidance, so ACE must have missile guidance switched on in its settings.
 
-Each crew station sets its missile mode with `R2`{: .vab} MODE on the WPN page missile format:
+> Radar-guided Hellfires are not part of the H-60 in 0.8.0. Both missiles need a laser spot.
+{: .note}
 
-| Mode | Function |
-|---|---|
-| NORM | The next missile of the selected type is selected automatically, in launcher sequence. |
-| MAN | The crewmember selects the next missile with {% include key.html id="fza_ah64_missileAdvance" %}. |
-| RIPL | Selectable; ripple fire is not simulated, and RIPL operates as NORM. |
+## Missile Settings {#settings}
 
-The HAD displays the trajectory and mode, for example `LO NORM`{: .mpd}. RF missiles have no trajectory and display `LOBL NORM`{: .mpd}, or `LOAL NORM`{: .mpd} when not locked on before launch.
+Open the weapons page: on the FLIR page press `T1`{: .vab} `WPNS MENU`{: .mpd}. With a missile selected, the right side of the page shows three settings. Press the key beside each to change it.
 
-## Laser Hellfire (SAL)
+<img src="{{ '/images/uh60m/guides-multi-functional-displays-forward-looking-infrared-camera-cbdb6becdd.png' | relative_url }}" alt="Weapons page with the pylon picture and the PRI CHAN, ALT CHAN, TRAJ and WPN CTRL keys">
 
-A SAL Hellfire guides on laser energy of the code on its priority channel, from the aircraft's own laser or any other designator on that code. See [Laser]({{ '/targeting/laser/' | relative_url }}) and [Laser codes]({{ '/displays/mpd/code/' | relative_url }}).
+| Key | Setting | Meaning |
+| --- | --- | --- |
+| `R1`{: .vab} | `PRI CHAN`{: .mpd} | The priority channel. The missile flies to the laser spot that carries this channel's code. |
+| `R2`{: .vab} | `ALT CHAN`{: .mpd} | The alternate channel. It only holds a second channel ready to swap with `PRI CHAN`{: .mpd}. Missiles do not use it in 0.8.0. |
+| `R3`{: .vab} | `TRAJ`{: .mpd} | The launch trajectory |
 
-**Lock-on before launch (LOBL).** If the seeker detects laser energy on its code at launch, the missile locks on before launch and flies directly to the target. The missile symbol on the WPN page displays **T** while the seeker detects the spot.
+`PRI CHAN`{: .mpd} and `ALT CHAN`{: .mpd} never hold the same channel: if you step one onto the other's channel, they swap.
 
-**Lock-on after launch (LOAL).** If no spot is detected at launch, the missile flies the selected trajectory toward the range of the range source and searches for the spot in flight. LOAL is used for launches from masked positions and for remote designation.
+### Laser Codes
 
-| Trajectory | `R3`{: .vab} TRAJ | Profile |
-|---|---|---|
-| DIR | Direct | Most direct path (default) |
-| LO | Low | Low climb |
-| HI | High | High climb and steep dive, to clear terrain between the aircraft and the target |
+There are six channels. Each channel is one laser code.
 
-For a LOAL launch, the target must be within 7.5° of the nose and the aircraft within 10° of bank; outside these limits the HAD displays YAW LIMIT or ROLL LIMIT. Approximately 12 seconds before impact the HAD displays `LASE nn TRGT`{: .mpd}; the target must be lased from that point until impact.
+| Channel | A | B | C | D | E | F |
+| --- | --- | --- | --- | --- | --- | --- |
+| Code | 1111 | 1112 | 1113 | 1114 | 1115 | 1116 |
 
-### SAL Hellfire autonomous engagement sequence {#sal-engagement}
+All channels start on A. The designator's own channel, `LRFD CHAN`{: .mpd}, is set on the laser page. See [Laser]({{ '/targeting/laser/' | relative_url }}#codes).
 
-A target is engaged with a SAL Hellfire using the following sequence, known as SWARM:
+### Trajectory {#trajectory}
 
-1. **Sight**: select TADS {% include key.html id="fza_ah64_v30_sightSelectTADS" %}.
-2. **Weapon**: WAS the missiles {% include key.html id="fza_ah64_wasMsl" %}.
-3. **Armed**: arm the aircraft with the A/S button on the armament panel, and verify the ARMED indication on the WPN page.
-4. **Range**: lase continuously {% include key.html id="fza_ah64_laserDesig" %}. Verify the range is outside the minimum (500 m) and within the maximum (6,000 m).
-5. **Messages**: verify the trajectory (DIR, LO or HI), the mode (NORM, MAN or RIPL) and the constraints box.
+`TRAJ`{: .mpd} steps through three launch trajectories. The setting is shared by the whole aircraft.
+
+| Setting | Flight Path |
+| --- | --- |
+| `LO`{: .mpd} | A low climb after launch |
+| `DIR`{: .mpd} | Direct. This is the default. |
+| `HI`{: .mpd} | A high climb after launch |
+
+## Guidance
+
+- The missile does not lock before launch. It looks for the laser spot in flight.
+- Its seeker sees a spot out to 8 km.
+- The missile takes the `PRI CHAN`{: .mpd} code at the moment of launch.
+- The missile does not remember where the spot was. Keep the laser on until impact.
+
+## Engagement Sequence {#engagement}
+
+### Firing at Your Own Laser Spot
+
+1. Deploy the FLIR and put it on the target. See [FLIR]({{ '/targeting/flir/' | relative_url }}).
+2. Set Master Arm to arm. See [Master Arm and Weapon Selection]({{ '/weapons/arming/' | relative_url }}#master-arm).
+3. On the FLIR page press `T6`{: .vab} `LSR MENU`{: .mpd}. Check that `LRFD CHAN`{: .mpd} is the channel you want.
+4. Press `T1`{: .vab} `WPNS MENU`{: .mpd}. Set `PRI CHAN`{: .mpd} to the same channel.
+5. Point the aircraft towards the target.
+6. Switch the laser on with **Fire Laser [TOGGLE]** or hold **Fire Laser [HOLD]**.
+7. Select the Hellfire and fire, or press **Fire Missile**.
+8. Keep the laser on the target until the missile hits.
 {: .steps}
 
-Hold the weapon trigger for 1 second to launch, and lase the target until impact. The HAD counts down the time of flight as `HF TOF=nn`{: .mpd}.
+**Fire Missile** fires a missile without selecting it. It picks the AGM-114K first, then the AGM-114N, then the APKWS, and leaves your selected weapon and fire mode as they were.
 
-| HAD | Meaning |
-|---|---|
-| BACKSCATTER | Launch inhibited: the seeker is not tracking the laser spot at the TADS line of sight (the spot is off the TADS line of sight, or the laser is returning from foliage with no solid surface behind it). |
-| `REMOTE`{: .mpd} | Missiles actioned with the priority missile channel code different from the LRFD code: the missile guides on another designator. |
+### Firing at Another Unit's Laser Spot
 
-## Radar Hellfire (RF) {#rf}
-
-The AGM-114L has its own radar seeker. After launch it acquires and guides to the target independently.
-
-### Power and alignment
-
-An RF missile must be powered and aligned before launch. **MSL PWR** on the WPN page RF format selects:
-
-| Setting | Missiles powered |
-|---|---|
-| ALL | Every RF missile |
-| AUTO | The next missiles to be fired: 4 with eight or more loaded, 2 with four or more, 1 with two or more |
-| NONE | None |
-
-With missiles actioned and RF selected, the next missile is powered regardless of the setting. A newly powered missile aligns in 2 to 3 seconds; the missile symbol displays **S** while aligning and **R** when ready. Until it is ready, the HAD displays MSL NOT RDY and the missile cannot be fired.
-
-Selecting FCR as the sight selects RF missiles; TYPE cannot be changed with FCR as the sight. Within 2.5 km, with the target in the seeker's field of view, the missile locks on before launch (**T**). Beyond 2.5 km it flies a lofted trajectory and activates its seeker as it approaches the target. If the seeker does not acquire the target, the HAD displays `NO ACQUIRE`{: .mpd}. Chaff near the target can break the seeker's track.
-
-### RF Hellfire autonomous engagement sequence {#rf-engagement}
-
-Orient the aircraft toward the threat, then engage the target with an RF Hellfire using the following sequence, known as SWARM:
-
-1. **Sight**: select FCR {% include key.html id="fza_ah64_v30_sightSelectFCR" %}.
-   1. Conduct a single scan {% include key.html id="fza_ah64_fcrSingleScan" %}.
-   2. Select the desired next-to-shoot (NTS) target: `L1`{: .vab} NTS on the FCR page, or the target with the [MPD cursor]({{ '/displays/mpd/fcr/' | relative_url }}#cursor).
-2. **Weapon**: WAS the missiles {% include key.html id="fza_ah64_wasMsl" %}.
-3. **Armed**: arm the aircraft with the A/S button on the armament panel, and verify the ARMED indication on the WPN page.
-4. **Range**: verify the range is outside the minimum (500 m) and within the maximum: 6,000 m for a stationary target, 8,000 m for a moving target.
-5. **Messages**: verify the constraints box. The target must be within 20° of the nose and the aircraft within 20° of bank; outside these limits the HAD displays YAW LIMIT or ROLL LIMIT.
+1. Agree the laser code with the unit that designates.
+2. Set `PRI CHAN`{: .mpd} to that code. Leave your own laser off.
+3. To see the target, set `LST CHAN`{: .mpd} to the same code and select an LST mode. The FLIR locks on the spot when the tracker finds it. See [Laser]({{ '/targeting/laser/' | relative_url }}#lst).
+4. Set Master Arm to arm, point the aircraft towards the target and fire.
 {: .steps}
 
-Hold the weapon trigger for 1 second to launch. The missile is launched at the NTS target.
+## Displays
 
-Against a moving target, the missile is launched toward where the target will be, allowing for the age of the last radar scan. If the seeker loses its track, it continues along the target's last velocity for 3 seconds.
+| Where | What It Shows |
+| --- | --- |
+| Weapons page | A Hellfire rack shows one missile shape for each missile left. A red triangle marks the selected weapon. |
+| FLIR page | After a launch at a point the FLIR is locked on, the text line shows `HF TOF`{: .mpd} and the seconds to impact. This is an estimate from the range at launch. |
+| Helmet display | With a missile selected, the weapon name and rounds, and corner brackets as an aiming mark ahead of the aircraft. See [Helmet Display]({{ '/displays/hmd/' | relative_url }}). |
 
-### RF Hellfire with a TADS handover
+Launching a Hellfire shakes the camera for the crew of the aircraft.
 
-The CPG can engage a target acquired with the TADS:
+## Jettison
 
-1. TADS – Select as sight; RF missiles – Select.
-2. Target – Lase continuously. After 2.5 to 5 seconds the target data is handed over to the missile; until then the HAD displays `TARGET DATA?`{: .mpd}.
-3. Weapon trigger – Hold for 1 second to fire. The handover is retained until the missile is fired, the weapon is changed or the TADS is deselected.
-{: .steps}
-
-## AGM-114N blast {#blast}
-
-The AGM-114N's blast is worked out against each person near the burst:
-
-- Full damage within 8 m, falling off to none at 20 m.
-- Each wall or fold of terrain between the burst and a person halves the damage rather than blocking it.
-- Inside the building the missile hits, the blast carries through the rooms.
-- Crews of unarmored vehicles and aircraft take half, static weapon crews full, and tank and APC crews none unless turned out.
-
-The missile's own explosion, with a radius of 6 m, damages vehicles and structures. With ACE medical, the blast is applied through ACE as explosive damage.
-
-## Inhibits
-
-The complete list of messages that inhibit or qualify a missile launch is on the [Weapon action switch]({{ '/weapons/was/' | relative_url }}) page.
+**Jettison All Stores** drops the Hellfire racks with the missiles on them. See [Jettison]({{ '/weapons/arming/' | relative_url }}#jettison).

@@ -1,50 +1,65 @@
 ---
-title: Night vision (PNVS)
-lead: The night vision system displays FLIR video on the HDU beneath the flight symbology, from the PNVS or the TADS FLIR. The NVS MODE switch and sensor selection.
-keywords: [nvs, pnvs, night vision, flir, thermal, nvs mode, norm, fixed, nvs select, hdu, night flying]
-seats: [PLT, CPG]
+title: Night Vision
+lead: "What the H-60 gives you for flying and fighting at night: night vision goggles with the helmet display, the FLIR as a night aid, the IZLID IR pointer and IR illumination rockets."
+keywords: [night vision, nvg, goggles, night flying, hmd, helmet display, flir, thermal, izlid, ir laser, ir pointer, m278, illumination]
+seats: [PLT, CPLT, CREW]
 ---
 
-The night vision system (NVS) displays FLIR video on the helmet display unit beneath the flight symbology, for flight at night without night vision goggles. The sensor follows the crewmember's head.
+The H-60 is flown at night with night vision goggles (NVG). The helmet display puts the flight data into the goggles, and on the aircraft that have one the FLIR gives a thermal picture on an MFD.
 
-## NVS MODE switch
+> FLIR video is shown on the MFDs and in the fullscreen view only. It is not shown in the helmet display.
+{: .note}
 
-Each crew station has an NVS MODE switch on the left console, with positions OFF, NORM and FIXED.
+## Night Vision Goggles
 
-| Position | Video |
-|---|---|
-| OFF | None |
-| NORM | The sensor follows the crewmember's head |
-| FIXED | The sensor is fixed forward, 4.9° below the aircraft's nose; the HAD displays `NVS FIXED`{: .mpd} |
+Wear night vision goggles from your inventory and switch them on with the base game's night vision key. The mod adds no goggles of its own. They work in every seat.
 
-The switch can also be bound in **AH-64D Official Project: Cockpit Controls**.
+## Helmet Display With Goggles
 
-NORM requires the IHADSS helmet for head tracking, and the HDU fitted for the video; see [IHADSS]({{ '/displays/ihadss/' | relative_url }}).
+The pilot and the copilot each have a helmet display. Turn it on from the HUD page of the FMS (`MSN SYS`{: .mpd}, then `HUD`{: .mpd}). See [Helmet Display]({{ '/displays/hmd/' | relative_url }}).
 
-## Sensor selection
+- With night vision goggles on, the symbols show in the goggles.
+- Without goggles, the symbols show in a small eyepiece in front of one eye.
+- The display is hidden while you are in the fullscreen FLIR view.
 
-Two sensors provide night vision video, and each crew station uses one of them:
+Set the brightness with `BRT`{: .mpd} and `DIM`{: .mpd} on the same FMS page. The colour and the starting brightness are settings under **Hatchet H-60 > HMD**.
 
-| Sensor | Field of regard | Notes |
-|---|---|---|
-| PNVS | 90° left and right, 20° up, 45° down | The pilot's normal sensor |
-| TADS FLIR | 120° left and right, 30° up, 60° down | Held in the wide field of view when used as a night vision sensor |
+On the MH-60M and the MH-60M DAP the helmet display also shows a triangle where the FLIR is looking, and four ticks around it while the laser designator is on.
 
-By default the CPG uses the TADS and the pilot the PNVS. Either crewmember can exchange them:
+## FLIR as a Night Aid
 
-| Binding | Effect |
-|---|---|
-| {% include key.html id="fza_ah64_nvsSelectPnvs" %} | This crew station takes the PNVS; the other crew station takes the TADS |
-| {% include key.html id="fza_ah64_nvsSelectTads" %} | This crew station takes the TADS; the other crew station takes the PNVS |
+On the MH-60M, the MH-60M DAP and the HH-60G/M Pavehawk, the FLIR can be used to see at night. See [FLIR]({{ '/targeting/flir/' | relative_url }}).
 
-The last selection by either crew station applies.
+| Vision Mode | Name on Screen | Use at Night |
+| --- | --- | --- |
+| Night Vision | `NVG`{: .mpd} | An amplified picture, like the goggles |
+| Thermal, White Hot | `WHOT`{: .mpd} | Shows temperature differences. People and running vehicles stand out. |
+| Thermal, Black Hot | `BHOT`{: .mpd} | The same, with hot objects dark |
 
-While the TADS is a crewmember's night vision sensor with the NVS MODE switch on, it is not available as a sight: the TADS sight, link, field of view, sensor and LMC bindings have no effect, and the TADS remains on FLIR wide.
+- The copilot can keep the FLIR picture on an MFD, or in the fullscreen view, and talk the pilot on to obstacles and the landing zone.
+- The camera points where it is slewed or locked. It does not follow your head.
+- Thermal shows temperature differences, not light.
 
-At a sensor's limit of travel the reticle flashes and the HAD displays `LIMITS`{: .mpd}. A damaged PNVS displays `NVS FAIL`{: .mpd} to the pilot.
+## IZLID IR Pointer {#izlid}
 
-## Operating notes
+The MH-60M and the MH-60M DAP have an IZLID infrared pointer. Use it to point out a target or a landing zone to other units that wear goggles.
 
-- FIXED provides a stable forward view, for example on a long approach.
-- The FLIR displays temperature differences, not visible light; cold terrain and water can appear without contrast. The radar altimeter and the FCR TPM mode ([Fire control radar]({{ '/targeting/fcr/' | relative_url }})) supplement the FLIR.
-- The other crewmember can monitor the sensor video on the [VIDEO page]({{ '/displays/mpd/video/' | relative_url }}).
+| Keybind | Action |
+| --- | --- |
+| **IZLID** | Toggles the IR pointer |
+| **IZLID [HOLD]** | IR pointer on while held, off on release |
+
+The keybinds are under **Controls > H-60 Weapons** and have no default key.
+
+- From the pilot or copilot seat, the beam points straight ahead of the aircraft.
+- From a door gunner seat, the beam follows the door gun.
+
+It does not need Master Arm. It is not a designator: it does not guide weapons.
+
+## IR Illumination Rockets
+
+The MH-60M DAP can carry the Hydra 70 M278 rocket. It releases an infrared flare after about five seconds of flight. The flare is visible only through night vision. See [Hydra 70 Rockets]({{ '/weapons/rockets/' | relative_url }}).
+
+## Cockpit and Exterior Lights
+
+The cockpit and exterior lighting is described in [Lighting]({{ '/aircraft/lighting/' | relative_url }}).

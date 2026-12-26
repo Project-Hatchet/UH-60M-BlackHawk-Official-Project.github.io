@@ -1,49 +1,60 @@
 ---
-title: M230 chain gun
-lead: The 30 mm M230 chain gun, its operation, the engagement sequence and the messages presented to the crew.
-keywords: [m230, cannon, gun, 30mm, m789, hedp, aws, area weapon system, burst limit, norm, fxd, swarm, gun fail, gun jam]
-seats: [PLT, CPG]
-redirect_from:
-  - /weapons-m230.html
-  - /weapons-ammo-m789.html
+title: M230 Chain Gun
+lead: "The 30 mm M230 chain gun carried on the MH-60M DAP's pylons: how it is mounted, how to fire it and what the displays show."
+keywords: [m230, cannon, chain gun, 30mm, hedp, dap, pylon, gun, fixed]
+seats: [PLT, CPLT]
 ---
 
 ## Description
 
-The M230 is a single-barrel 30 mm chain gun, mounted in a turret on the underside of the forward fuselage. Its bolt is cycled by an electrically driven chain, and it is fed linkless ammunition by the ammunition handling system. The turret is driven by the utility hydraulic system. The gun fires M789 high explosive dual purpose (HEDP) rounds, which are capable of engaging infantry, mechanized and motorized units, and lightly armored targets.
+The M230 is a 30 mm chain gun. On the H-60 it is a pylon store for the MH-60M DAP, not a turret: the gun is fixed to the pylon and points forward, so you aim it with the aircraft.
 
-When not in use, or on a loss of utility hydraulics, the gun moves to a stowed position of 11° up. It only moves from this position after being actioned by either crewmember.
+| | |
+| --- | --- |
+| Aircraft | MH-60M DAP only |
+| Ammunition | 30 mm high explosive dual purpose (HEDP) |
+| Rounds | 300 for each gun |
+| Rate of Fire | About 550 rounds per minute |
+| Name in the Loadout Menu | M230 HEDP [H60] |
+| Weapon Name | `M230 HEDP`{: .mpd} |
 
-The gun carries 300 rounds with the IAFS installed, or 1,200 rounds with the 1,200-round magazine. The gun aims at the crewmember's selected sight.
+The left pylon and the right pylon each have their own version of the gun. The default DAP loadout carries one M230 on the left pylon. See [Pylon Loadouts]({{ '/weapons/arming/' | relative_url }}#loadouts).
+
+The HEDP round explodes on impact and also penetrates light armour. Use it against personnel, light vehicles and lightly armoured targets.
+
+> A gun turret that follows a sight is not part of the H-60. The M230 has no slaving to the FLIR or to the helmet, and no burst limiter.
+{: .note}
 
 ## Operation
 
-The gun is actioned with the weapon action switch (WAS), {% include key.html id="fza_ah64_wasGun" %}, and fires at approximately 550 rounds per minute at any frame rate. On the WPN page gun format, the crewmember selects the burst limit (10, 20, 50, 100 or ALL rounds per trigger pull) and the gun mode:
+The gun belongs to the pilot unless its pylon has been given to the copilot on the [weapon station control page]({{ '/weapons/arming/' | relative_url }}#station-control).
 
-- **NORM**: the gun follows the selected sight.
-- **FXD**: the gun is fixed along the aircraft's centerline.
+- Hold the fire key for continuous fire. The gun fires as long as the key is held.
+- The **Fire Selected Weapon** keybind also fires it while held, when the M230 is the pilot's selected weapon.
+- Firing shakes the camera for the crew of the aircraft.
 
-## Engagement sequence
+## Engagement Sequence
 
-A target is engaged with the gun using the following sequence, known as SWARM:
-
-1. **Sight**: select HMD {% include key.html id="fza_ah64_v30_sightSelectHMD" %}, TADS {% include key.html id="fza_ah64_v30_sightSelectTADS" %} or FCR {% include key.html id="fza_ah64_v30_sightSelectFCR" %}.
-2. **Weapon**: WAS the gun {% include key.html id="fza_ah64_wasGun" %}.
-3. **Armed**: arm the aircraft with the A/S button on the armament panel, and verify the ARMED indication on the WPN page.
-4. **Range**: lase once for a stationary target, or lase continuously for a moving target. Verify the range is outside the minimum (500 m) and within the maximum (4,200 m).
-5. **Messages**: verify the round count, the gun mode (NORM or FXD), and that no inhibit such as EL LIMIT or AZ LIMIT is displayed.
+1. **Weapon**: select `M230 HEDP`{: .mpd} with **Next Weapon** or the base game's next weapon key.
+2. **Armed**: set Master Arm to arm. See [Master Arm and Weapon Selection]({{ '/weapons/arming/' | relative_url }}#master-arm).
+3. **Aim**: point the aircraft at the target. With the gun selected, the helmet display shows a circle at the point the rounds will hit.
+4. **Fire**: hold the fire key. Watch the fall of shot and correct with the aircraft.
 {: .steps}
 
-## Messages
+## Displays
 
-| HAD | Condition |
-|---|---|
-| `GUN FAIL`{: .mpd} | Gun turret damaged, or utility hydraulic pressure or fluid lost. |
-| `GUN JAM`{: .mpd} | Ammunition feed damaged (1,200-round magazine installed). |
-| `AZ LIMIT`{: .mpd} / `EL LIMIT`{: .mpd} | Target outside the gun's azimuth or elevation travel. |
-| `COINCIDENCE`{: .mpd} | Gun not yet aligned with the selected sight. |
-| `ALT LAUNCH`{: .mpd} | Gun inhibited following a rocket or missile launch. |
+| Where | What It Shows |
+| --- | --- |
+| Weapons page | The pylon picture shows `30`{: .mpd} and the rounds left. A red triangle marks it when it is selected. |
+| Helmet display | The weapon name and rounds on the left side, and the impact circle. See [Helmet Display]({{ '/displays/hmd/' | relative_url }}). |
+| FMS weapons systems page | The gun and its rounds in the pylon list |
 
-When the gun has failed with the gun actioned, the LOS reticle flashes.
+There are no gun failure or limit messages. The gun cannot jam or overheat.
 
-Barrel heating is simulated. Firing long bursts without allowing the barrel to cool results in a round cooking off in the chamber, with a bang and the sound of the mechanism breaking. The cook-off damages the gun turret and fails the gun for both crew stations. A failed gun does not cook off again.
+## Jettison
+
+**Jettison All Stores** does not drop the M230. The guns stay on the aircraft.
+
+## Fixed Miniguns
+
+The DAP's other guns are two fixed M134 miniguns. See [Door Guns]({{ '/weapons/doorguns/' | relative_url }}#dap-fixed).

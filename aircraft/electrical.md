@@ -1,100 +1,203 @@
 ---
-title: Electrical, APU and hydraulics
-lead: How electrical, hydraulic and pneumatic power is provided to the helicopter, what is lost when it fails, and the warnings, cautions and advisories presented to the crew.
-keywords: [electrical, battery, battery bus, apu, generator, transformer rectifier, tru, ac, dc, hydraulics, primary, utility, accumulator, emer hyd, emergency hydraulics, pneumatic, ipas, accessory section, transmission]
-seats: [PLT]
+title: Electrical, APU and Hydraulics
+lead: "How the batteries, generators, APU, bleed air and hydraulic systems work in the mod, what you lose when one fails, and the cautions and advisories for each."
+keywords: [electrical, battery, battery bus, generator, AC, DC, APU, APU CONT, APU GEN, accumulator, hand pump, backup pump, hydraulics, hydraulic pump, servo, bleed air, air source, standby instrument, external power, cautions]
+seats: [PLT, CPLT]
 ---
 
-## Accessory section
+These systems are simulated by BradMick's HeliSim, and the cockpit switches drive them. Either pilot can work every switch. The switches are shown on the [Cockpit Tour]({{ '/aircraft/cockpit/' | relative_url }}#upper-console). The order to use them in is on the [Startup]({{ '/flying/startup/' | relative_url }}) and [Shutdown]({{ '/flying/shutdown/' | relative_url }}) pages.
 
-The generators and hydraulic pumps are mounted on the accessory section of the main transmission. Under normal operating conditions, with one or both engines running, the accessory section is driven by the primary and secondary drives.
+## Accessory Drive
 
-During start, the accessory section is driven by the No. 7 drive shaft, which is connected to the APU. As the power levers are advanced to FLY, the APU is disengaged between 94 and 96% Nr, and the engines take over driving the accessory section.
+The main generators and the two main hydraulic pumps are driven by the main transmission, so they turn with the rotor.
 
-Electrical power is lost at approximately 85% Nr, because the generators are no longer turning fast enough to provide electrical power. This results in a loss of primary AC and DC power. Systems on the battery bus continue to operate for approximately 12 minutes, after which all electrical power is lost.
+| Rotor Speed | Effect |
+|---|---|
+| Below 45% Nr | The No. 1 and No. 2 hydraulic pumps give no pressure. |
+| Below 85% Nr | The main generators are off line. |
+| 85% Nr and above | The main generators give power, if their switches are **ON**. |
 
-Hydraulic power is lost at approximately 45% Nr, because the hydraulic pumps are no longer turning fast enough to provide hydraulic pressure. This results in a loss of aircraft control, as the flight controls are no longer able to affect the main and tail rotors.
+The APU does not turn the accessory drive in the mod. With the rotor stopped, the APU generator is the only source of AC power, and the backup pump is the only hydraulic pump that can run.
 
-## Auxiliary power unit (APU)
+A failed main transmission no longer drives the generators and the pumps. See [Damage and Failures]({{ '/aircraft/damage/' | relative_url }}).
 
-The APU provides hydraulic pressure and electrical power to the helicopter by turning the No. 7 drive shaft, which is connected to the accessory section of the main transmission. It also provides pressurized air to start the engines.
+## Electrical System
 
-The APU is started by the utility hydraulic accumulator and requires a minimum of 2600 psi in the accumulator. The APU requires battery power to start. The APU takes approximately 5 seconds to start from the time the APU button is pressed. During this time the crew will see the APU START and APU PWR ON advisories in the UFD, and the ACCUM PSI advisory, indicating that the accumulator has discharged its available pressure to start the APU. The ACCUM PSI advisory clears during the start, when the accumulator has been recharged to 3000 psi. Once the APU is on, the APU button is illuminated ON and the UFD displays APU ON in the advisory column.
+### Batteries
 
-The APU provides all low pressure and high pressure air, via the load control valve, until a single engine is started. From that point the operating engine provides all high pressure air and the APU continues to provide low pressure air. After both engines are at FLY and the APU is turned off, the engines provide low pressure air to the IPAS. The APU continues to provide electrical and hydraulic power until approximately 95% Nr, after which the engines turn the accessory section.
+**NO.1 BATT** and **NO.2 BATT** connect the two batteries to the battery bus. The battery bus is live while at least one battery is switched on and holds enough charge.
 
-The APU is shut down by the APU button on the pilot's power lever quadrant, by the APU FIRE button on the fire panel, or by fuel starvation. APU STOP is displayed in the UFD after the APU is selected off. The APU draws fuel from the aft fuel cell only, and burns approximately 175 pounds of fuel per hour.
+- With no generator on line, the batteries drain. Two full batteries hold the aircraft for about 11 minutes.
+- A battery that has drained too far no longer holds the bus up. With both batteries flat, the battery bus is dead and the APU cannot be started.
+- The batteries recharge in about a minute once the aircraft has AC power.
+- A heavily damaged battery (85% or more) gives no power.
 
-The following table provides a list of Warnings, Cautions and Advisories:
+The battery bus powers the cockpit displays, the APU start, the standby instrument and the warning tones.
 
-| UFD WARNING | MPD WARNING | CORRECTIVE ACTION |
-|---|---|---|
-| — | APU FIRE | 1. Illuminated APU FIRE button – Press and RDY light illuminates<br>2. FIRE DISCH button(s) – Press<br>3. LAND AS SOON AS POSSIBLE |
-| **UFD CAUTION** | **MPD CAUTION** | **CORRECTIVE ACTION** |
-| APU ON | APU ON | Turn off APU |
-| **UFD ADVISORY** | **DMS ADVISORY** | **CORRECTIVE ACTION** |
-| APU FAIL | APU FAIL | Repair the APU |
-| APU ON | APU ON | |
-| APU PWR ON | APU POWER ON | |
-| APU START | APU START | |
-| APU STOP | APU STOP | |
+### AC Power
 
-## Electrical system
+| Source | Gives AC Power When |
+|---|---|
+| No. 1 and No. 2 generators | **NO.1 GEN** or **NO.2 GEN** is **ON** and the rotor is above 85% Nr. |
+| APU generator | **APU GEN** is **ON** and the APU is up to speed. `APU GEN ON`{: .mpd} shows. |
 
-The electrical system consists of two AC generators, two transformer rectifier units (TRUs) and the battery. The generators are mounted on the accessory section of the transmission and provide power above 85% Nr. Each generator provides AC power to its respective TRU for conversion to DC power; each TRU requires its respective generator to function. AC power flows from the generators through the high power switching modules (HPSMs, not simulated) into the TRUs, and returns to the HPSMs as DC power.
+Any one source is enough. AC power runs the backup hydraulic pump and recharges the batteries.
 
-There are three buses: the AC bus, powered by the generators; the DC bus, powered by the TRUs; and the battery bus, powered by the battery.
+### DC Power
 
-On a loss of a single generator, the other generator powers the AC bus. A loss of both generators results in a loss of all systems on the AC bus and all systems on the DC bus, since the TRUs require the generators to operate. On a loss of a single TRU, the other TRU powers the DC bus. A loss of both TRUs results in a loss of all systems on the DC bus.
+The DC bus is live whenever the aircraft has AC power. Batteries alone do not power it.
 
-The battery bus is powered only when BOTH generators are off or have been destroyed; in the simulation, this is whenever the engines and APU are off, since nothing is turning the accessory section. The battery bus provides approximately 12 minutes of power, after which the battery must be recharged. **There is NO indication of the battery's charge level in the aircraft.** The battery is recharged automatically once the generators are online.
+Without the DC bus you lose the stability augmentation, the trim, the hold modes and the flight director. See [Flight Control Modes]({{ '/flying/flight-control/' | relative_url }}).
 
-The following table provides a list of Warnings, Cautions and Advisories:
+### Standby Instrument
 
-| UFD WARNING | MPD WARNING | CORRECTIVE ACTION |
-|---|---|---|
-| NONE | NONE | NONE |
-| **UFD CAUTION** | **MPD CAUTION** | **CORRECTIVE ACTION** |
-| GEN1 FAIL | GENERATOR 1 FAIL | LAND AS SOON AS PRACTICABLE |
-| GEN2 FAIL | GENERATOR 2 FAIL | LAND AS SOON AS PRACTICABLE |
-| Both GEN1 FAIL and GEN2 FAIL | | LAND AS SOON AS POSSIBLE |
-| RECT1 FAIL | RECTIFIER 1 FAIL | LAND AS SOON AS PRACTICABLE |
-| RECT2 FAIL | RECTIFIER 2 FAIL | LAND AS SOON AS PRACTICABLE |
-| Both RECT1 FAIL and RECT2 FAIL | | LAND AS SOON AS POSSIBLE |
-| **UFD ADVISORY** | **DMS ADVISORY** | **CORRECTIVE ACTION** |
-| BATTERY | BATTERY | Repair the battery |
+The standby instrument (ESIS) needs a live battery bus, and either AC power or **STBY INST** at **ARM**. With the switch at **ARM** it runs on battery power alone. It takes 70 seconds to boot each time it gets power.
 
-## Hydraulic system
+### Not Implemented
 
-The hydraulic system consists of the primary and utility pumps, the primary and utility reservoirs, the utility hydraulic accumulator, and the four flight control servos. Both pumps are mounted on the accessory section of the transmission, and each pump services its respective system. A loss of a single pump does not result in a loss of helicopter control, since the other pump continues to provide pressure to its side of the four flight control servos.
-
-The primary system powers the primary side of the flight controls, the SCAS and the BUCS (not simulated). The utility reservoir supplies the utility hydraulic accumulator, the 30 mm ammunition handling system, the 30 mm azimuth and elevation motors, the pylon articulation servos, the tail wheel unlock actuator (not simulated) and the utility side of the flight controls. If the utility reservoir is damaged and loses all its fluid, all of these systems are lost except the pitch, roll and collective servos.
-
-The primary and utility reservoirs can leak when damaged; the severity of the damage determines how quickly the reservoir leaks.
-
-On a loss of primary hydraulic pressure together with a utility reservoir level low condition, the tail rotor (yaw) servo is lost. The tail rotor remains fixed in the last commanded position, and the pilot is unable to control the heading of the helicopter with the pedals.
-
-A loss of **both** primary and utility hydraulic pumps results in a complete loss of aircraft control until the crew presses the EMER HYD button. The crew **MUST** immediately press the EMER HYD button and land the aircraft without delay.
-
-The utility hydraulic accumulator provides pressurized hydraulic fluid to the APU start motor, the rotor brake and emergency hydraulics. Emergency hydraulic power is available when the EMER HYD button is pressed in either crew station with primary and utility hydraulic pressure below 1260 psi, and provides control for approximately 60 seconds. Accumulator (ACC) pressure remaining is displayed on the ENG page. When the accumulator reaches 1650 psi, ALL hydraulic power is lost, the accumulator reads 0, and the pilot is no longer able to control the helicopter.
-
-> The emergency hydraulic duration is adjusted in the simulation for gameplay and does not represent the aircraft's exact figure.
+> External power, the circuit breakers and the separate AC and DC buses of the real aircraft are not implemented in 0.8.0. The mod has one battery bus, one AC bus and one DC bus.
 {: .note}
 
-The following table provides a list of Warnings, Cautions and Advisories:
+### Cautions and Advisories
 
-| UFD WARNING | MPD WARNING | CORRECTIVE ACTION |
-|---|---|---|
-| HYD FAIL | HYD FAILURE | 1. EMER HYD button – Press ON<br>2. LAND WITHOUT DELAY |
-| TAIL RTR | TAIL ROTOR HYD | LAND AS SOON AS POSSIBLE |
-| **UFD CAUTION** | **MPD CAUTION** | **CORRECTIVE ACTION** |
-| FMC DISENG | FMC DISENGAGED | |
-| BUCS FAIL | BUCS FAIL | LAND AS SOON AS POSSIBLE |
-| PRI HYD PSI | PRI HYD PSI LOW | LAND AS SOON AS POSSIBLE |
-| UTIL HYD PSI | UTIL HYD PSI LOW | LAND AS SOON AS POSSIBLE |
-| Both PRI HYD PSI and UTIL HYD PSI | | See HYD FAIL |
-| PRI HYD LVL | PRI HYD LEVEL LOW | LAND AS SOON AS PRACTICABLE |
-| UTIL HYD LVL | UTIL HYD LEVEL LOW | LAND AS SOON AS PRACTICABLE |
-| Both PRI HYD LVL and UTIL HYD LVL | | Be prepared for HYD FAIL |
-| **UFD ADVISORY** | **DMS ADVISORY** | **CORRECTIVE ACTION** |
-| ACCUM PSI | ACCUM OIL PRES LO | Information System Status |
+| Message | Type | Shown When | What to Do |
+|---|---|---|---|
+| `GEN 1 FAIL`{: .mpd}, `GEN 2 FAIL`{: .mpd} | Caution | That generator gives no power. Its switch is off, or the rotor is below 85% Nr. | Normal with the rotor stopped. At 100% Nr, check that the generator's switch is **ON**. |
+| `APU GEN ON`{: .mpd} | Advisory | The APU generator gives power. | None. |
+| `STBY INST NOT ARMD`{: .mpd} | Caution | **STBY INST** is not at **ARM**. | Set **STBY INST** to **ARM**. |
+
+There is no battery caution in 0.8.0. Watch the time when you are on battery power alone.
+
+## Auxiliary Power Unit (APU)
+
+The APU gives the aircraft AC power and bleed air on the ground, before the engines run.
+
+### Starting and Running
+
+The APU runs only while all of these are true:
+
+- **APU CONT** is **ON**,
+- the battery bus is live,
+- **Fuel Pump** is at **APU BOOST**,
+- the No. 1 fuel tank holds fuel,
+- the accumulator held at least 2,400 psi at the moment you switched **APU CONT** on.
+
+Take one away while it runs and the APU stops.
+
+The APU takes about 5 seconds to come up to speed. Then `APU ON`{: .mpd} shows and the APU ON lamp lights. While it runs, it burns about 175 lb of fuel per hour from the No. 1 tank.
+
+### What the APU Supplies
+
+| Output | Needs |
+|---|---|
+| AC power | **APU GEN** at **ON**. |
+| Bleed air for the engine starters | **AIR SCE** at **APU**. |
+
+### Bleed Air {#bleed-air}
+
+An engine starter needs bleed air. **AIR SCE** selects where it comes from.
+
+| AIR SCE | Bleed Air Comes From |
+|---|---|
+| APU | The APU, once it is up to speed. |
+| ENG | An engine whose power control lever is at **FLY**. |
+| OFF | Nowhere. A starter that is turning an engine stops. |
+
+### APU Accumulator {#apu-accumulator}
+
+The APU is started by hydraulic pressure stored in an accumulator. It is the part of the start that most often catches crews out.
+
+- A full accumulator holds 3,000 psi. An APU start needs at least 2,400 psi.
+- One start uses the charge. Afterwards `APU ACCUM LOW`{: .mpd} shows and the ACC LOW lamp is lit. This is normal.
+- The backup hydraulic pump refills it. The pump needs AC power: the APU generator, or the main generators with the rotor above 85% Nr. A refill from empty takes about 90 seconds.
+- A start with less than 2,400 psi fails. It uses up the pressure that was left, and `APU FAIL`{: .mpd} shows until you set **APU CONT** to **OFF**.
+
+So a second APU start needs AC power first. If the aircraft was shut down with `APU ACCUM LOW`{: .mpd} showing, the APU cannot be started again from the cockpit. Use the hand pump.
+
+> Do not switch the APU off while `APU ACCUM LOW`{: .mpd} shows and the rotor is stopped. The APU generator is then the only source of AC power for the backup pump.
+{: .warning}
+
+#### Check Accumulator Pressure
+
+This ACE interaction shows the accumulator pressure in psi. It is available:
+
+- from outside, as an interaction on the aircraft;
+- from any cabin seat, as a self-interaction. It is not offered in the two pilot seats.
+
+#### Hand Pump APU Accumulator
+
+This ACE self-interaction refills the accumulator by hand. It is offered when all of these are true:
+
+- you are in a cabin seat, not a pilot seat;
+- the accumulator is low (below 2,600 psi, or not yet full again);
+- the aircraft has no electrical power at all, so both batteries must be **OFF**;
+- nobody else is pumping.
+
+It needs no tools. A progress bar runs while you pump. From empty, about 50 seconds gives enough for a start and 90 seconds fills it. If you stop early, you keep what you pumped. Pumping stops if you leave the aircraft or if someone switches the power on.
+
+To recover from a failed APU start:
+
+1. Set **APU CONT** to **OFF**. `APU FAIL`{: .mpd} goes out.
+2. Set **NO.1 BATT** and **NO.2 BATT** to **OFF**.
+3. Have a crew member in the cabin use **Hand Pump APU Accumulator**.
+4. Use **Check Accumulator Pressure** to confirm at least 2,400 psi.
+5. Start again from the first step of [Startup]({{ '/flying/startup/' | relative_url }}).
+{: .steps}
+
+### Cautions and Advisories
+
+| Message | Type | Shown When | What to Do |
+|---|---|---|---|
+| `APU ON`{: .mpd} | Advisory | The APU is up to speed. | None. |
+| `APU ACCUM LOW`{: .mpd} | Advisory | The accumulator has dropped below 2,600 psi. It stays until the accumulator is full again. | Keep AC power on until it goes out. |
+| `APU FAIL`{: .mpd} | Caution | The APU is heavily damaged (more than 85%), or **APU CONT** is **ON** and the APU cannot start: no fuel in the No. 1 tank, or too little accumulator pressure. | Set **APU CONT** to **OFF**. After a failed start, refill the accumulator with the hand pump. |
+
+The APU ON, APU FAIL and ACC LOW lamps on the upper console show the same three states.
+
+If the APU does not start and `APU FAIL`{: .mpd} does not show, check that the batteries are **ON** and that **Fuel Pump** is at **APU BOOST**.
+
+## Hydraulic System
+
+### Main Pumps
+
+The No. 1 and No. 2 hydraulic pumps are driven by the accessory drive. Each gives 3,000 psi while the rotor is above 45% Nr.
+
+| Consumer | Needs |
+|---|---|
+| Flight controls | At least 1,260 psi from the No. 1 or the No. 2 system. With both below that, the cyclic, collective and pedals stop moving the rotors. |
+| Tail rotor servo | At least 1,260 psi from the No. 1 system. If the No. 1 system is lost, the No. 2 system takes over and `T/R SERVO 2 ON`{: .mpd} shows. |
+| Stability augmentation, trim, hold modes and flight director | At least 1,260 psi from the No. 2 system, and DC power. |
+
+> With the rotor stopped, both main pumps give no pressure. The pump and servo cautions you see before the start are normal.
+{: .note}
+
+### Backup Pump
+
+The backup pump is electric and needs AC power. You do not switch it. It starts by itself:
+
+- when the accumulator falls below 2,600 psi, and runs until the accumulator is full;
+- when the No. 1 or the No. 2 pump is below 2,000 psi in flight, or on the ground with the rotor above 85% Nr.
+
+`BACK UP PUMP ON`{: .mpd} shows a few seconds after it starts. While it shows, the three servo cautions are out.
+
+On APU power you will see the servo cautions go out while `BACK UP PUMP ON`{: .mpd} shows, and come back when the accumulator is full and the pump stops. They go out for good when the rotor is turning the main pumps.
+
+> In 0.8.0 the backup pump refills the APU accumulator and clears the servo cautions. It does not move the flight controls: with both main systems lost, the controls stop responding even while `BACK UP PUMP ON`{: .mpd} shows.
+{: .caution}
+
+### Not Implemented
+
+> Hydraulic leaks, the leak detection and isolation logic, and a backup pump switch are not implemented in 0.8.0. The hydraulic reservoirs cannot be damaged.
+{: .note}
+
+### Cautions and Advisories
+
+| Message | Type | Shown When | What to Do |
+|---|---|---|---|
+| `HYD PUMP 1 FAIL`{: .mpd}, `HYD PUMP 2 FAIL`{: .mpd} | Caution | That system's pressure is below 2,000 psi. This includes a stopped rotor. | Normal with the rotor stopped. In flight, land as soon as you can. |
+| `PRI SERVO 1 FAIL`{: .mpd}, `T/R SERVO 1 FAIL`{: .mpd} | Caution | The No. 1 pressure is below 2,000 psi and the backup pump is not on. The two cautions come and go together. | As for `HYD PUMP 1 FAIL`{: .mpd}. |
+| `PRI SERVO 2 FAIL`{: .mpd} | Caution | The No. 2 pressure is below 2,000 psi and the backup pump is not on. | As for `HYD PUMP 2 FAIL`{: .mpd}. |
+| `T/R SERVO 2 ON`{: .mpd} | Advisory | The No. 1 pressure is below 1,260 psi while the pumps should be turning, and the No. 2 system still has fluid. | None. The No. 2 system is working the tail rotor. |
+| `BACK UP PUMP ON`{: .mpd} | Advisory | The backup pump runs and gives pressure. | None. |
+
+All messages are listed on the [EICAS Messages]({{ '/displays/mfd/eicas-messages/' | relative_url }}) page. The procedures for failures in flight are on the [Emergency Procedures]({{ '/flying/emergency/' | relative_url }}) page.

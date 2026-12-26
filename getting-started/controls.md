@@ -1,107 +1,195 @@
 ---
-title: Controls and bindings
-lead: The binding categories used by the AH-64D, the cockpit cursor, the HeliSim flight controls, and the aircraft's own bindings.
-keywords: [keybinds, bindings, hotas, joystick, keyboard, mouse, collective, cyclic, hatchet, interact, cursor, controls]
-redirect_from:
-  - /setup.html
-  - /keybinds.html
+title: Controls and Bindings
+lead: "Where the H-60's keybinds are, how to work the clickable cockpit and Help Mode, and how to set up HeliSim's flight controls for keyboard, mouse, gamepad or HOTAS."
+keywords: [keybinds, bindings, controls, hotas, joystick, gamepad, keyboard, mouse, collective, cyclic, pedals, hatchet, interact, cursor, help mode, helisim, force trim, parking brake, tail wheel]
 ---
 
-Bindings are set in **Options → Controls**, with the **Show** list selecting the category. They can be changed from the main menu or in a mission (<kbd>Esc</kbd>) without a restart.
+All keybinds are in the game's own controls menu: **Options > Controls**. Pick a category in the list at the top. None of the H-60 keybinds is under **Configure Addons** any more. You can change binds from the main menu or in a mission.
 
-| Category | Contents |
+| Category | What Is in It |
 |---|---|
-| Hatchet Interaction Framework | The cockpit cursor, for operating switches and buttons |
-| HeliSim Flight Controls | Cyclic, pedals, collective, trim, hold modes, parking brake and tail wheel lock |
-| AH-64D Official Project | Sights, weapons, radar, TADS and laser |
-| AH-64D Official Project: Cockpit Controls | One binding per cockpit switch and MPD button, for HOTAS and button boxes (optional) |
-| AH-64D HeliSim Cockpit Controls | Battery, APU, engine start switches, rotor brake and power levers as discrete positions, for switch panels (optional) |
-| AH-64D MPD Minigames | Inputs for the MPD games (optional) |
+| Hatchet Interaction Framework | The cockpit cursor, for working switches, levers, knobs and buttons |
+| HeliSim Flight Controls | Cyclic, pedals and collective for each control scheme, trim, altitude hold, the flight director, the parking brake and the tail wheel lock |
+| UH-60 HeliSim Cockpit Controls | One bind for each position of the start-up switches and levers, for button boxes and switch panels (optional) |
+| H-60 Interface | Help Mode |
+| H-60 Cockpit | Landing light and search light direction |
+| H-60 Multi-Function Display | The MFD cursor |
+| H-60 FLIR | FLIR zoom, slew, waypoint keys and the copilot's fullscreen view |
+| H-60 Weapons | Master Arm, weapon selection, fire keys, the laser designator and the IZLID |
+| H-60 Hoist Operator | Hook and cable keys |
 
-## Cockpit cursor
+The complete list, with every default, is in the [Keybind Reference]({{ '/reference/keybinds/' | relative_url }}).
 
-Cockpit controls are operated through the Hatchet Interaction Framework; these bindings are required.
+## Bind These First {#first}
 
-| Binding | Default | Function |
+| Bind | Category | Default | Why |
+|---|---|---|---|
+| Your cyclic, pedals and collective | HeliSim Flight Controls | Keyboard only | See [Flight Controls](#flight-controls). |
+| **Parking Brake - Release/Set** | HeliSim Flight Controls | Not bound | Releases or sets the parking brake. You can also click the handle in the cockpit. |
+| **Tail Wheel - Unlock/Lock** | HeliSim Flight Controls | Not bound | The tail wheel is locked at spawn. It has no switch in the cockpit, so this bind is the only way to unlock it. |
+| **Interact** | Hatchet Interaction Framework | <kbd>F</kbd> | Presses the button you are looking at. |
+| **Previous Setting**, **Next Setting** | Hatchet Interaction Framework | Mouse wheel up, mouse wheel down | Moves a switch, lever or knob one position. |
+| **Help Mode** | H-60 Interface | <kbd>Left Ctrl</kbd>+<kbd>H</kbd> | Shows or hides the cockpit help labels. |
+
+Both pilots can use the parking brake and tail wheel binds.
+
+## Working the Cockpit {#cockpit}
+
+The cockpit is clickable. The Hatchet Framework draws the controls you can use. It works in first-person view only.
+
+| Bind | Default | What It Does |
 |---|---|---|
-| Interact | <kbd>F</kbd> | Operates the control under the cursor |
-| Mouse Cursor (Hold) | <kbd>Right Win</kbd> | While held, the mouse moves a cursor instead of the view, and the fire button operates controls |
-| Mouse Cursor (Toggle) | unbound | As above, toggled |
-| Previous / Next Setting | mouse side buttons | Steps a multi-position switch or knob back or forward |
+| **Interact** | <kbd>F</kbd> | Works the control you are looking at |
+| **Previous Setting** | Mouse wheel up | Moves a switch, lever or knob one position |
+| **Next Setting** | Mouse wheel down | Moves it one position the other way |
+| **Mouse Cursor (Hold)** | <kbd>Right Win</kbd> | While held, the mouse moves a cursor instead of your view |
+| **Mouse Cursor (Toggle)** | Not bound | The same, with one press |
 
-With head tracking, the cursor follows the center of the view; a control is operated by looking at it and pressing **Interact**. Hatchet's options (cursor shape, color, labels, and a detached cursor for TrackIR users) are in **Addon Options → Hatchet Interaction Framework**.
+1. Look at a control. A marker and the control's name appear on it when the centre of your view is close enough.
+2. For a button, press **Interact**. The label shows the key in brackets.
+3. For a switch or lever, press **Previous Setting** or **Next Setting**. The screen shows which position each key selects.
+4. For a knob, use the same two keys to turn it one step, or hold **Interact** and move your view to turn it smoothly. The screen shows "Scroll or drag to spin".
+{: .steps}
 
-> The control label is displayed with the cursor over a control. **Show labels** in the Hatchet options also displays the binding for each control.
+A control does not move if the aircraft does not allow it. For example, a power control lever does not go to FLY while the other engine is still starting.
+
+### The Mouse Cursor {#mouse-cursor}
+
+Hold **Mouse Cursor (Hold)** to get a mouse cursor for the cockpit. With the cursor out, point at a control with the mouse and press your fire button (left mouse button by default) to work it.
+
+If you use head tracking, you can turn on **Detached Interaction Cursor** in **Addon Options > Hatchet Vehicle Framework**. The cursor then moves with the game's Aim inputs, apart from your view. The framework's settings are listed in [Addon Settings]({{ '/getting-started/settings/' | relative_url }}#hatchet-vehicle-framework).
+
+> If the cockpit labels stop appearing, use the **Redraw Interactions** action in the scroll-wheel menu. It rebuilds the interaction display.
 {: .note}
 
-## Flight controls
+### Help Mode {#help-mode}
 
-HeliSim replaces the Arma helicopter controls. The bindings are in **HeliSim Flight Controls**. The cyclic and pedals have a set of bindings for each kind of input; the set last used on an axis has that axis, so inputs can be mixed.
+In a pilot seat, the top left of the screen shows "Press ... For Help" with your Help Mode key.
 
-| Binding | Default | Notes |
+1. Press **Help Mode** (<kbd>Left Ctrl</kbd>+<kbd>H</kbd> by default).
+2. The screen lists your interaction keys and a short start-up hint.
+3. The battery switches and both FMS units get a label in the cockpit, so you can find where the start-up begins.
+4. Press **Help Mode** again to hide it.
+{: .steps}
+
+While Help Mode is on, a **Toggle player body** point appears in front of you. Use it to hide your own body if it blocks your view of the lower console.
+
+Door gunners get their own help overlay with the same key.
+
+## Flight Controls {#flight-controls}
+
+HeliSim has its own binds for the flight controls, in the category **HeliSim Flight Controls**. Set these up before your first flight.
+
+HeliSim has three sets of binds for the cyclic and pedals. You do not select a scheme in a menu. On each axis (pitch, roll, pedals, collective), HeliSim follows the bind you used last, so you can mix schemes: for example a keyboard cyclic with a throttle axis for the collective. It starts on the keyboard when you get in.
+
+<div class="table-wrap" markdown="1">
+
+| Bind | Default | Notes |
 |---|---|---|
-| Keyboard Pitch Forward / Backward, Keyboard Roll Left / Right | <kbd>W</kbd> <kbd>S</kbd> <kbd>A</kbd> <kbd>D</kbd> | Keys. A rate command: a tap commands a slow pitch or roll rate, a hold a faster one, and on release the aircraft holds its attitude |
-| HOTAS/Gamepad Pitch Forward / Backward, HOTAS/Gamepad Roll Left / Right | unbound | Stick or gamepad axes: the cyclic position |
-| Mouse Pitch Forward / Backward, Mouse Roll Left / Right | unbound | Binding these flies the cyclic with the mouse, as a rate command in proportion to the mouse travel |
-| Keyboard/Gamepad Pedal Left / Right | <kbd>Q</kbd> <kbd>E</kbd> | Keys or gamepad buttons |
-| HOTAS Pedal Left / Right | unbound | Rudder pedals or a twist axis |
-| Mouse Pedal Left / Right | unbound | Pedals on the mouse |
-| Collective Up / Down | unbound | Analog: the throttle axis, one direction per binding |
-| Keyboard Collective Up / Down | <kbd>Left Shift</kbd> <kbd>Left Ctrl</kbd> | Keys: the collective moves while held |
-| Force Trim | unbound | Held to fly through the holds; released to set new trim references. Bound on a spring-centered stick |
-| Force Trim Reset | unbound | Zeroes the trim references and recenters the controls |
-| Attitude Hold / Altitude Hold / Hold Modes Off | unbound | See [Flight control modes]({{ '/flying/flight-control/' | relative_url }}) |
-| Parking Brake - Release/Set | unbound | Pilot. Sets or releases the parking brake; the handle in the cockpit can also be clicked |
-| Tail Wheel - Unlock/Lock | unbound | Locks or unlocks the tail wheel |
-| Sticky Control Interrupt | <kbd>Space</kbd> | Keyboard only: stops sticky cyclic and pedal inputs accumulating while held |
-| Control Input Visualiser: Toggle | <kbd>Ctrl</kbd>+<kbd>I</kbd> | Overlay showing control positions |
+| **Keyboard Pitch Forward / Backward**, **Keyboard Roll Left / Right** | <kbd>W</kbd> <kbd>S</kbd> <kbd>A</kbd> <kbd>D</kbd> | Keys. A rate command: a tap asks for a slow rate, a hold for a fast one, and on release the aircraft holds its attitude. |
+| **HOTAS/Gamepad Pitch Forward / Backward**, **HOTAS/Gamepad Roll Left / Right** | Not bound | A joystick or a gamepad stick. Moves the cyclic directly. |
+| **Mouse Pitch Forward / Backward**, **Mouse Roll Left / Right** | Not bound | Flies the cyclic with the mouse, as a rate command: the further you move it, the faster the rate. |
+| **Keyboard/Gamepad Pedal Left / Right** | <kbd>Q</kbd> <kbd>E</kbd> | Keys or gamepad buttons. Auto pedal works with these. |
+| **HOTAS Pedal Left / Right** | Not bound | Rudder pedals or a twist axis. |
+| **Mouse Pedal Left / Right** | Not bound | Pedals on the mouse. |
+| **Keyboard Collective Up / Down** | <kbd>Left Shift</kbd> <kbd>Left Ctrl</kbd> | Keys or buttons. The lever moves while held and stays where you leave it. Full travel takes about 4 seconds. |
+| **Collective Up / Down** | Not bound | A throttle axis. Sets the lever directly. |
+| **Force Trim** | Not bound | For HOTAS and gamepad sticks. Hold to fly to a new attitude, release to trim there. |
+| **Force Trim Reset** | Not bound | Puts the trim back to the centre. |
+| **Beep Trim Forward / Backward / Left / Right** | Not bound | Moves the trim slowly while held. With a flight director mode on, moves that mode's target instead. |
+| **Altitude Hold** | Not bound | Turns the altitude hold on or off. |
+| **Hold Modes Off** | Not bound | Turns the altitude hold off. |
+| **Parking Brake - Release/Set** | Not bound | Releases or sets the parking brake. |
+| **Tail Wheel - Unlock/Lock** | Not bound | Unlocks or locks the tail wheel. |
+| **Sticky Control Interrupt** | <kbd>Space</kbd> | Keyboard only, with a sticky setting on: stops the key adding more control while held. |
+| **Control Input Visualiser: Toggle** | <kbd>Ctrl</kbd>+<kbd>I</kbd> | An overlay with the stick, pedal and collective positions and the trim. |
+| **FD ...** | Not bound | The flight director modes and their targets. See [Flight Control Modes]({{ '/flying/flight-control/' | relative_url }}). |
 
-The FD (flight director) bindings have no function in the AH-64D.
+</div>
 
-> Stick, gamepad and mouse axes bound to the earlier **Cyclic** and **Pedal** bindings must be bound again on the HOTAS/Gamepad, HOTAS or Mouse bindings.
+> The **Attitude Hold**, **Altitude Beep Up** and **Altitude Beep Down** binds do nothing in the H-60. The attitude hold is always on in flight.
 {: .note}
 
-> A HOTAS throttle is bound to **Collective Up/Down**, not to the keyboard collective. Using both leaves the collective where the keys last set it.
-{: .caution}
+How the aircraft responds to these controls is described in [HeliSim Flight Model]({{ '/flying/flight-model/' | relative_url }}). The settings named below are in [Addon Settings]({{ '/getting-started/settings/' | relative_url }}#helisim).
 
-## AH-64D bindings
+### Keyboard {#keyboard}
 
-The following bindings in **AH-64D Official Project** are the primary weapon and sensor controls:
+The keyboard works with the default keys.
 
-| Binding | Function |
+1. Leave **Keyboard/Gamepad & Mouse Auto Pedal** and **Keyboard & Mouse Auto Taxi** on. Both are on by default.
+2. Bind **Parking Brake - Release/Set** and **Tail Wheel - Unlock/Lock**.
+3. Bind **Altitude Hold** if you want it.
+{: .steps}
+
+You do not need **Force Trim** on the keyboard. The trim follows on its own after you release the keys.
+
+### Mouse {#mouse}
+
+1. Bind mouse movement to **Mouse Pitch Forward**, **Mouse Pitch Backward**, **Mouse Roll Left** and **Mouse Roll Right**.
+2. Keep the pedals on the keyboard (<kbd>Q</kbd> and <kbd>E</kbd>), or bind **Mouse Pedal Left** and **Mouse Pedal Right**.
+3. Adjust **Mouse Sensitivity** if the aircraft reacts too fast.
+{: .steps}
+
+While you hold free look, the mouse does not move the cyclic.
+
+### Gamepad {#gamepad}
+
+1. Bind the stick to **HOTAS/Gamepad Pitch Forward**, **HOTAS/Gamepad Pitch Backward**, **HOTAS/Gamepad Roll Left** and **HOTAS/Gamepad Roll Right**.
+2. Bind two buttons to **Keyboard/Gamepad Pedal Left** and **Keyboard/Gamepad Pedal Right**. Auto pedal works with these.
+3. Bind the collective to buttons (**Keyboard Collective Up / Down**) or to an axis (**Collective Up / Down**).
+4. Bind **Force Trim**.
+{: .steps}
+
+A gamepad stick moves the cyclic directly, like a HOTAS stick. It does not use the rate command.
+
+### HOTAS and Pedals {#hotas}
+
+1. Bind the stick to the four **HOTAS/Gamepad Pitch** and **Roll** binds.
+2. Bind the pedals to **HOTAS Pedal Left** and **HOTAS Pedal Right**.
+3. Bind the collective axis to **Collective Up** and **Collective Down**, not to the keyboard collective binds.
+4. Bind **Force Trim**. Bind the four **Beep Trim** binds to a hat switch if you have one.
+{: .steps}
+
+Auto pedal is ignored while you use HOTAS pedals. For a stick or pedals with no centring spring, or with force feedback, turn on **Springless Cyclic** or **Springless Pedals**.
+
+> Not sure what your controls are doing? Press <kbd>Ctrl</kbd>+<kbd>I</kbd> for the Control Input Visualiser.
+{: .tip}
+
+## H-60 Bindings {#h60}
+
+Only **Help Mode** has a default key. Bind the ones for the seat you fly in.
+
+<div class="table-wrap" markdown="1">
+
+| Bind | Category | What It Does |
+|---|---|---|
+| **Master Arm** | H-60 Weapons | Toggles between safe and arm. The fire, laser designator and **Next Weapon** keys do nothing until it is set to arm. |
+| **Next Weapon**, **Fire Selected Weapon** | H-60 Weapons | Pilot and copilot: select and fire the pilot's weapons. See [Master Arm and Weapon Selection]({{ '/weapons/arming/' | relative_url }}). |
+| **Fire Laser [TOGGLE]**, **Fire Laser [HOLD]** | H-60 Weapons | The laser designator. See [Laser]({{ '/targeting/laser/' | relative_url }}). |
+| **IZLID**, **IZLID [HOLD]** | H-60 Weapons | The IZLID infrared pointer. It does not need Master Arm. |
+| **FLIR Slew Up / Down / Left / Right**, **FLIR Slew Aim** | H-60 FLIR | Slew the FLIR from the cockpit. See [FLIR]({{ '/targeting/flir/' | relative_url }}). |
+| **FLIR Zoom In / Out** | H-60 FLIR | One zoom step in or out. |
+| **Copilot Camera** | H-60 FLIR | Copilot: opens or closes the fullscreen FLIR view. |
+| **Slew Cursor Up / Down / Left / Right**, **Cursor Select** | H-60 Multi-Function Display | The MFD cursor. See [TAC Map]({{ '/displays/mfd/tac/' | relative_url }}). |
+| **Landing Light Up / Down**, **Search Light Up / Down / Left / Right** | H-60 Cockpit | Turn the landing light and the search light. See [Lighting]({{ '/aircraft/lighting/' | relative_url }}). |
+| **Deploy Hook**, **Stow Hook**, **Cable Extend**, **Cable Retract** and the others | H-60 Hoist Operator | The rescue hoist. See [Hoist, Rescue and Cargo]({{ '/mission/hoist/' | relative_url }}). |
+
+</div>
+
+### Arma Bindings With H-60 Functions {#arma}
+
+| Arma Binding | H-60 Function |
 |---|---|
-| {% include key.html id="fza_ah64_wasGun" %} | WAS – gun |
-| {% include key.html id="fza_ah64_wasRkt" %} | WAS – rockets |
-| {% include key.html id="fza_ah64_wasMsl" %} | WAS – missiles |
-| {% include key.html id="fza_ah64_v30_sightSelectHMD" %} | Sight select – HMD |
-| {% include key.html id="fza_ah64_v30_sightSelectTADS" %} | Sight select – TADS (CPG) |
-| {% include key.html id="fza_ah64_v30_sightSelectFCR" %} | Sight select – FCR |
-| {% include key.html id="fza_ah64_laserDesig" %} | Laser, while held |
-| {% include key.html id="fza_ah64_sightSlave" %} | Slave the sight to the acquisition source |
-| {% include key.html id="fza_ah64_fcrSingleScan" %} / {% include key.html id="fza_ah64_fcrContinuousScan" %} | FCR single or continuous scan |
-| {% include key.html id="fza_ah64_chaffConsent" %} | Chaff; British equipment: chaff or consent |
-| {% include key.html id="fza_ah64_flare" %} | British equipment: flares or the emergency program |
-| {% include key.html id="fza_ah64_symbologySelectUp" %} | Symbology select – transition/cruise |
-| {% include key.html id="fza_ah64_symbologySelectDown" %} | Symbology select – hover/bob-up |
-| {% include key.html id="fza_ah64_mpdCursorUp" %}, Down, Left, Right | [MPD cursor]({{ '/displays/mpd/' | relative_url }}#cursor) |
-| {% include key.html id="fza_ah64_mpdCursorEnter" %} | MPD cursor enter |
-| {% include key.html id="fza_ah64_iatEngage" %} | CPG: TADS [image auto track]({{ '/targeting/tads/' | relative_url }}#iat) |
+| Turret stabilisation (default <kbd>Ctrl</kbd>+<kbd>T</kbd>) | The FLIR lock key. The mod adds no key of its own for it. |
+| Pilot camera view | Pilot: opens and closes the fullscreen FLIR view. |
+| Zoom in, zoom out | FLIR zoom in the fullscreen view. |
+| Vision mode | Changes the FLIR vision mode. |
+| Next weapon, fire | Copilot, in the fullscreen FLIR view: change weapon and fire. |
 
-The complete list, with defaults, is in the [keybind reference]({{ '/reference/keybinds/' | relative_url }}).
+## Switch Panels and Button Boxes {#switch-panels}
 
-### Arma bindings with AH-64D functions
+**UH-60 HeliSim Cockpit Controls** has one bind for each position of the start-up controls: both batteries, APU CONT, the fuel pump, the air source, the three generators, the standby instrument, the master ignition, both engine starters, both engine fuel systems, the rotor brake and both power control levers. Examples are **APU CONT - On** and **Engine 1 PCL - Idle**. None is bound by default.
 
-| Arma binding | AH-64D function |
-|---|---|
-| Fire | Fires the weapon actioned in the crew station |
-| Zoom in / Zoom out | CPG: TADS field of view |
-| Night vision | CPG: cycles the TADS sensor and FLIR polarity |
-| Lights | Searchlight |
+Each bind sets a position. It does not step through positions, so it suits physical toggle switches and detented throttles.
 
-Arma's **Countermeasures**, **Toggle active sensors** and **Lock target** bindings have no function in the aircraft.
-
-## HOTAS and switch panels
-
-Every cockpit switch and MPD button has a binding in **AH-64D Official Project: Cockpit Controls**, named `system: control` (for example `left mpd: left mpd l1`).
-
-**AH-64D HeliSim Cockpit Controls** has one binding per switch position (**Battery - On**, **Engine 1 Power Lever - Idle**, and so on), for physical toggles and detented throttles: each binding sets a position rather than stepping through positions.
+A bind moves the same control you would click, and follows the same rules. If the aircraft does not allow the move, the control stays where it is. The binds work only while you are in an H-60.

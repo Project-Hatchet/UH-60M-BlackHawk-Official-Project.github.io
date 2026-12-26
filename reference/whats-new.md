@@ -1,86 +1,73 @@
 ---
-title: What's new in 3.0
-lead: The big changes since 2.2.8, the last full release, with links to where each is explained.
-keywords: [whats new, new, changes, release, 3.0, helisim, ihadss, helmet, tpm, rmap, video, radial, minigames, rfi, radar jammer, hidas, cmds, suspension, sound, multicrew, mission planner, manual]
+title: What's New in 0.8
+lead: "The big changes since 0.7.10, the last release, with links to where each is explained."
+keywords: [whats new, new, changes, release, 0.8, 0.8.0, helisim, flight model, hct, vtx, keybinds, hoist operator, hydra, rockets, eicas, cautions, helmet display, door guns, flir, developer mode]
 ---
 
-> Version 3.0 needs **HeliSim Core 1.6.0** or later (the HeliSim Dev Branch until 1.6.0 is released) and **CBA_A3 3.16** or later. See [Installation]({{ '/getting-started/installation/' | relative_url }}).
+> Version 0.8.0 needs **BradMick's HeliSim 1.6.1** or later. See [Installation]({{ '/getting-started/installation/' | relative_url }}).
 {: .note}
 
-The first sections are new since the 2.3 release candidates. [Also new since 2.2.8](#since-228) lists what those pre-releases added.
+## Read First {#read-first}
+
+- **Every identifier moved from `vtx` to `hct`** (Hatchet): classnames such as `hct_UH60M` and `hct_MH60M_DAP`, functions, CBA settings, keybinds and addon names. Missions made with older versions keep working through hidden aliases.
+- **Your H-60 addon settings and keybinds reset to their defaults once.** Set them again. See [Addon Settings]({{ '/getting-started/settings/' | relative_url }}).
+- **All H-60 keybinds are now in the game's own controls menu.** Bind these again: the parking brake (HeliSim's **Parking Brake - Release/Set**), the tail wheel lock (HeliSim's **Tail Wheel - Unlock/Lock**), **Help Mode** (H-60 Interface) and **Copilot Camera** (H-60 FLIR). See [Controls and Bindings]({{ '/getting-started/controls/' | relative_url }}).
+- The editor, Zeus and Addon Options categories are now named **Hatchet H-60**.
+- **Server admins:** the PBO set and the file names changed. Delete the old mod folder and copy the new one whole.
 
 ## Flying
 
-- **HeliSim Core.** The flight model and the aircraft systems (engines, electrics, hydraulics, fuel, rotor) now come from the separate HeliSim Core mod, which must be loaded, in place of the flight model built into the mod. See [HeliSim flight model]({{ '/flying/flight-model/' | relative_url }}).
-- **Flight control modes** run on HeliSim Core's flight management computer. Attitude hold selects position, velocity or attitude hold by ground speed, and heading hold blends into turn coordination. See [Flight control modes]({{ '/flying/flight-control/' | relative_url }}).
-- The main and tail rotors can now be **destroyed**. See [Damage and failures]({{ '/aircraft/damage/' | relative_url }}).
-- **Overstress**: HeliSim provides stress damage; overstressing the aircraft (over-g) results in component loss. See [Overstress]({{ '/aircraft/damage/' | relative_url }}#overstress).
-- **HeliSim Core 1.6.0**: one flight model for everyone, with separate cyclic and pedal bindings for the keyboard, HOTAS/gamepad and mouse. Keyboard and mouse fly the cyclic as a rate command, auto pedal and auto taxi work on the ground, and the environment is set by the server and follows the time of day. See [Addon settings]({{ '/getting-started/settings/' | relative_url }}#helisim).
-- **Wheels and suspension** in HeliSim: the parking brake and the tail wheel lock now work. See [Wheels and suspension]({{ '/flying/flight-model/' | relative_url }}#wheels).
-- **New engine sound**, driven by HeliSim's engine and rotor state, with a light-off boom, an engine-out sound and blade slap; the rotors turn at HeliSim's rotor speed. See [Sound and rotor]({{ '/aircraft/engines/' | relative_url }}#sound).
-- The [PERF page]({{ '/displays/mpd/perf/' | relative_url }}) shows the same figures in both crew stations, and the [mission planner]({{ '/mission/planner/' | relative_url }}) calculates weight and performance from HeliSim's data, at the current pressure altitude and temperature.
+- **The H-60 now flies on HeliSim.** The old engine, flight director and flight model addons are gone, and Arma's Advanced and Standard flight models are no longer used. See [HeliSim Flight Model]({{ '/flying/flight-model/' | relative_url }}).
+- **Engines, rotor, drivetrain, fuel, hydraulics and electrics** run on HeliSim, with the full APU, engine start and shutdown sequence in the cockpit. Simple Startup is gone. See [Start-Up]({{ '/flying/startup/' | relative_url }}) and [Shutdown]({{ '/flying/shutdown/' | relative_url }}).
+- **A flight model fitted to UH-60A flight test data** at 18,000 lb: pedal position by airspeed, pitch attitude and stick position in cruise, and a hover that sits 2.4 degrees left side low.
+- **Torque follows gross weight and air density**, and the aircraft loses speed with altitude.
+- **The flight controls are mixed** as the UH-60's mixing unit mixes them: cyclic and tail rotor pitch come in with collective. Centred pedals hold the nose straight on the ground, the hover takes about a third left pedal, and the pedals are neutral at 90 kt.
+- **Keyboard and mouse fly through HeliSim's rate command**: a key or the mouse asks for a rate, and the aircraft holds its attitude on release. Auto pedal and auto taxi are available for keyboard pilots. See [Controls and Bindings]({{ '/getting-started/controls/' | relative_url }}#flight-controls).
+- **SAS, attitude hold, altitude hold, heading hold and turn coordination** are HeliSim's. The attitude hold is a pure attitude hold at every speed. See [Flight Control Modes]({{ '/flying/flight-control/' | relative_url }}).
+- **The wheels are HeliSim's**: struts, tyre grip, braked main wheels and a castoring tail wheel with a lock. The aircraft taxis on the rotor's push, the pedals turn it on the ground, and the parking brake holds it on a slope.
 
-## Helmet and symbology
+## The Aircraft
 
-- A new **IHADSS helmet**, now the AH-64D pilot's default headgear. It is required to fit the HDU and for head tracking.
-- **New helmet symbology**: four flight modes (transition, cruise, hover and bob-up), the CPG's weapon symbology, missile constraints, the rocket steering cursor and the high action display. See [IHADSS]({{ '/displays/ihadss/' | relative_url }}).
-- The PNVS video fills the HDU, and the CPG can display TADS video on it. Either crew station can take the PNVS or the TADS FLIR as its night vision sensor. See [Night vision]({{ '/targeting/nvs/' | relative_url }}).
+- **The backup hydraulic pump is modelled.** It needs AC power, recharges the APU accumulator after a start, and comes on when a main pump loses pressure. See [Electrical, APU and Hydraulics]({{ '/aircraft/electrical/' | relative_url }}).
+- **APU accumulator.** An APU start needs pressure in it. The **Hand Pump APU Accumulator** interaction in the cabin refills it with no electrical power, and **Check Accumulator Pressure** reads it.
+- **Hoist operator role.** The right crew chief can enter the hoist station by ACE self interaction and becomes the aircraft's hoist operator, on every variant with the pendant seat. Passengers in the "(hoist controls)" seat no longer get hoist control. See [Hoist, Rescue and Cargo]({{ '/mission/hoist/' | relative_url }}).
+- MEDEVAC window seats and S-70i crew chief seats start turned in. See [Crew Stations]({{ '/aircraft/crew/' | relative_url }}).
+- **The MH-60M DAP MLASS variant is retired.** Missions that placed one keep working: the old classname spawns a regular MH-60M DAP. See [Variants and Customisation]({{ '/aircraft/variants/' | relative_url }}).
+- Attaching a removed part (rescue hoist, fuel probe, cockpit doors, ERFS tank) works while you are still carrying it.
+- Vehicle-in-vehicle loading no longer unloads the carrier by mistake.
 
-## Sensors and targeting
+## Displays
 
-- **Range sources**: laser, radar, navigation, manual and automatic, shown on the HAD. Targets can be **stored** along the sight's line of sight. See [Sights and acquisition]({{ '/targeting/sights/' | relative_url }}).
-- The **laser spot tracker** finds someone else's laser spot and turns the TADS onto it. See [Laser]({{ '/targeting/laser/' | relative_url }}).
-- The radar gains **TPM** (terrain profile) and **RMAP** modes. In TPM, **C SCP** draws the terrain profile and obstacles on the helmet. See [Fire control radar]({{ '/targeting/fcr/' | relative_url }}).
-- The TADS **image auto tracker** (IAT) holds the TADS on a vehicle, a man or a point, with offset track and a polarity switch. See [TADS]({{ '/targeting/tads/' | relative_url }}#iat).
-- **Priority fire and no fire zones** sort the radar's targets: targets in the active PF zone come first, and those in an active NF zone are hidden. See [Fire control radar]({{ '/targeting/fcr/' | relative_url }}#zones).
-- The FCR page's **TGT** stores radar targets as target points, one at a time or all at once, and **ZOOM** enlarges part of the GTM scope. See [FCR]({{ '/displays/mpd/fcr/' | relative_url }}#tgt).
-- A **radial menu** for the sight, the TADS, the radar, the laser spot tracker and the symbology. See [Radial menu]({{ '/targeting/radial/' | relative_url }}).
-- The **RFI** receives the radars pointed at the aircraft, with bearings on the ASE page, TSD and FCR scope, as an acquisition source, and for an FCR **cued search**. See [RFI]({{ '/weapons/ase/' | relative_url }}#rfi).
-- **FCR Continuous Scan** has its own binding, and the radar transmits only while scanning. RMAP has **ZOOM**. See [Fire control radar]({{ '/targeting/fcr/' | relative_url }}).
-- In multiplayer, the other crew station's **TADS picture** stays on the aim point, and **A3TI** works in the TADS again. See [TADS]({{ '/targeting/tads/' | relative_url }}).
+- **The EICAS cautions and advisories are drawn in seven boxes**, newest first, with paging on the two lower boxes. Several messages have new wording. See [EICAS]({{ '/displays/mfd/eicas/' | relative_url }}).
+- **New cautions and advisories:** `APU ACCUM LOW`{: .mpd}, `PRIME BST PUMP ON`{: .mpd}, `PRI SERVO 1 FAIL`{: .mpd}, `PRI SERVO 2 FAIL`{: .mpd} and `STAB DEGRADED`{: .mpd}. See [EICAS Messages]({{ '/displays/mfd/eicas-messages/' | relative_url }}).
+- Removed cautions the aircraft does not have: `HULL INTEGRITY CRIT`{: .mpd}, `LEFT STN HANG`{: .mpd}, `RIGHT STN HANG`{: .mpd}, `FLIR FAIL`{: .mpd}, `MFD BUS ERR`{: .mpd} and `EGI FAIL`{: .mpd}.
+- **MASTER CAUTION** acknowledges only cautions that have been showing for two seconds, and acknowledges for the whole crew.
+- EICAS cautions and advisories now show for every crew member, not only for whoever owns the aircraft.
+- **One helmet display for every H-60.** The MH-60M keeps its waypoint, FLIR line-of-sight and weapon aiming symbols on top. Its old display, the DVE hover page and the decluttered modes are retired. If your **HMD Default Mode** was "Imperial Decluttered" or "Metric Decluttered", set it again. See [Helmet Display]({{ '/displays/hmd/' | relative_url }}).
+- The FLIR and sling camera picture on the MFDs keeps its proportions on any monitor, including ultrawide.
+- Diagonal streaks across the MFDs that turned with your view are gone.
+- A damaged MFD's flicker no longer leaves the screen on the wrong page.
+
+## Sensors and Targeting
+
+- **Both pilots can no longer slew the FLIR at the same time.** Whoever opens the fullscreen FLIR first has control. See [FLIR]({{ '/targeting/flir/' | relative_url }}).
+- The FLIR lock no longer grabs a vehicle far off that you were not looking at, and one press no longer locks and releases at once.
+- The copilot's fullscreen FLIR opens in the selected vision mode. Leaving the aircraft in the fullscreen FLIR no longer leaves its camera behind.
+- FLIR track waypoints created from the FMS no longer complete on their own. See [Points and Routes]({{ '/mission/points/' | relative_url }}).
 
 ## Weapons
 
-- **Each crew station holds and fires its own weapon**, at the same time as the other; the pilot can fire with a player CPG. Hellfires need the trigger held for 1 second. See [Weapon action switch]({{ '/weapons/was/' | relative_url }}).
-- The **M255A1 and M261 rockets** burst at the set range, with damage worked out for each flechette and submunition. All rockets launch along their pods. See [Hydra 70 rockets]({{ '/weapons/rockets/' | relative_url }}#fuzed).
-- The **AGM-114N** blast reaches people behind walls and inside the building it hits. See [AGM-114 Hellfire]({{ '/weapons/hellfire/' | relative_url }}#blast).
-- **Survivability**: a radar jammer for US aircraft, the British CMDS with MAN, SEMI and AUTO, a more realistic RLWR, and ACE radar missiles that chaff, clutter and low flight can defeat. See [Survivability (ASE)]({{ '/weapons/ase/' | relative_url }}).
-- Radar Hellfires are **powered and aligned** before they can be fired. See [AGM-114 Hellfire]({{ '/weapons/hellfire/' | relative_url }}#rf).
-- With the gun in FXD, a reticle marks where it will hit. See [IHADSS]({{ '/displays/ihadss/' | relative_url }}#gun-fxd).
-- **ALT LAUNCH** stops the gun firing straight after a rocket or missile launch. See [Weapon action switch]({{ '/weapons/was/' | relative_url }}#inhibits).
+- **Hydra 70 rocket pods by warhead:** M151 high explosive, M229, M282 high explosive incendiary, M278 infrared illumination, M255A1 flechette and M264 smoke, picked in the loadout menu. The rockets come from the AH-64D project, with its models, motor smoke and flight behaviour. See [Rockets]({{ '/weapons/rockets/' | relative_url }}).
+- **New weapon sounds** for the M230, the Hellfire, the Hydra and the APKWS.
+- The rocket weapon is named **M261**, after its pod. **M299** is the Hellfire launcher.
+- **Door minigun firing arcs match the real mount limits:** 1.5 degrees up and 55 down, 81 degrees aft, the left gun to dead ahead and the right gun to 78 degrees forward. Cabin, kneeling, DAP passenger, S-70i and MH-60S GAU-21 seat firing arcs now apply. See [Door Guns]({{ '/weapons/doorguns/' | relative_url }}).
+- Ripple fire works with the **Fire Selected Weapon** key, and the helmet display's weapon name and fire mode stay correct after a fire keybind. See [Master Arm and Weapon Selection]({{ '/weapons/arming/' | relative_url }}).
 
-## MPDs
+## Controls and Settings
 
-- The **VIDEO page** shows the TADS, the PNVS or either crew station's helmet symbology. See [VIDEO]({{ '/displays/mpd/video/' | relative_url }}).
-- The **ENG page** marks the engines' actual torque and TGT limits, counts down the time left in each time-limited range, and shows the immediate action steps for a warning. See [ENG]({{ '/displays/mpd/eng/' | relative_url }}).
-- An **MPD cursor** for each crew station, on its own bindings, presses buttons and picks points and targets off the TSD and FCR pages. See [Using the MPDs]({{ '/displays/mpd/' | relative_url }}#cursor).
-- The **TSD** gains FRZ, PAN, ZOOM and CAQ, and the **ZN** page for drawing priority fire and no fire zones. It draws lines and engagement areas, and COORD lists them. See [TSD]({{ '/displays/mpd/tsd/' | relative_url }}).
-- **Games** on the MPD, for the long wait on the ground. See [MPD games]({{ '/displays/mpd/games/' | relative_url }}).
-- The VIDEO page can show the **FCR RMAP or TPM picture** as the underlay. See [VIDEO]({{ '/displays/mpd/video/' | relative_url }}#fcr-underlay).
-- The TSD **route menu** selects, deletes and reverses ten named routes, and SHOW adds radar obstacles and the low priority radar targets. See [TSD]({{ '/displays/mpd/tsd/' | relative_url }}#rtm).
-- The **UFD** loads when power comes on. See [Up-front display]({{ '/displays/ufd/' | relative_url }}).
+- **Developer Mode** setting (**Hatchet H-60 > Developer**): a live HeliSim state panel, script debug messages and the **Automatic Engine Startup (DEV)** action, which is not a supported way to start the aircraft. See [Addon Settings]({{ '/getting-started/settings/' | relative_url }}).
+- The hoist hook, IR laser and cockpit switch keybinds no longer trigger while you are not in an H-60.
+- **Stabilize Hook** and the hoist winch keys work for crew who do not own the aircraft.
+- Every player-facing name, tooltip and hint comes from the stringtables, so the pack can be translated.
 
-## Missions
-
-- The **mission planner** applies loadouts with a progress panel and Cancel, sets each fuel tank, exports and imports loadouts as JSON for the editor's Loadout Config attribute, and locks the seats while a loadout is applied. See [Mission planner]({{ '/mission/planner/' | relative_url }}#apply).
-- The [mission planner]({{ '/mission/planner/' | relative_url }}#dtc) builds a **DTC** on a map: points, routes, lines, engagement areas and zones, saved, shared with the mission or passed on as text, and loaded in the cockpit with MASTER LOAD.
-
-## Manual
-
-- This manual is built into the mod and opens offline from the ACE interaction menu. See [Installation]({{ '/getting-started/installation/' | relative_url }}#in-game-manual).
-
-## Also new since 2.2.8 {#since-228}
-
-These came in the 2.2.9, 2.2.91 and 2.3 pre-releases:
-
-- The **mission planner**, for loadout, fuel and performance on the ground. See [Mission planner]({{ '/mission/planner/' | relative_url }}).
-- A more detailed **fuel system**, with leaking cells, and a new FUEL page. See [Fuel system]({{ '/aircraft/fuel/' | relative_url }}).
-- **Transmission and gearbox damage** that grows with torque, with their own oil pressure cautions. See [Damage and failures]({{ '/aircraft/damage/' | relative_url }}).
-- Radar Hellfires can be fired with a **TADS handoff**, without the radar. See [AGM-114 Hellfire]({{ '/weapons/hellfire/' | relative_url }}#rf).
-- **Shot-at** markers on the TSD and FCR pages, and the TSD's [COORD]({{ '/displays/mpd/tsd/' | relative_url }}#coord) page for reviewing stored data.
-- The **VERS** page, which checks the mod's files are intact. See [DMS]({{ '/displays/mpd/dms/' | relative_url }}).
-- Air defense classification for **PRACS** and **PRACS SLA**. See [Compatibility]({{ '/mission/compatibility/' | relative_url }}).
-- Stores loaded onto the wrong crew station or mixed on one station are corrected. See [Rearm and refuel]({{ '/mission/rearm/' | relative_url }}#pylon-rules).
-- Translations of the mod's text, apart from the MPDs, into more languages.
-
-For the full list of changes, see the [releases on GitHub]({{ site.links.github }}/releases).
+The complete list, with every earlier release, is in the [Changelog]({{ '/reference/changelog/' | relative_url }}).

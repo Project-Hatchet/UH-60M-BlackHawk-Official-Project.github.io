@@ -1,0 +1,11 @@
+<svg class="fig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 -120 1120 720" role="img" aria-label="Example UH-60M display">
+<g class="co" data-n="1"><path d="M1064 350 L500 350" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="8" stroke-linejoin="round"/><path class="co-line" d="M1064 350 L500 350" fill="none" stroke="#ffb547" stroke-width="3" stroke-linejoin="round"/></g>
+<g class="co" data-n="2"><path d="M500 -64 L500 135" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="8" stroke-linejoin="round"/><path class="co-line" d="M500 -64 L500 135" fill="none" stroke="#ffb547" stroke-width="3" stroke-linejoin="round"/></g>
+<rect x="100" y="80" width="800" height="440" rx="18" fill="#101813" stroke="#4b6b50" stroke-width="4"/>
+<text x="500" y="135" fill="#9aff78" font-family="IBM Plex Sans, sans-serif" font-size="28" text-anchor="middle">UH-60M MULTI-FUNCTION DISPLAY</text>
+<line x1="180" y1="220" x2="820" y2="220" stroke="#55765a" stroke-width="3"/>
+<text x="500" y="350" fill="#f2f6f3" font-family="IBM Plex Sans, sans-serif" font-size="34" text-anchor="middle">ENGINE TORQUE</text>
+<text x="500" y="410" fill="#ffb547" font-family="IBM Plex Mono, monospace" font-size="52" text-anchor="middle">72%</text>
+<g class="co" data-n="1"><circle cx="500" cy="350" r="6.5" fill="#ffb547" stroke="#000" stroke-width="2.5"/><circle cx="1090" cy="350" r="25" fill="#ffb547" stroke="#000" stroke-width="3"/><text x="1090" y="359" fill="#111" font-family="IBM Plex Sans, sans-serif" font-weight="700" font-size="26" text-anchor="middle">1</text></g>
+<g class="co" data-n="2"><circle cx="500" cy="135" r="6.5" fill="#ffb547" stroke="#000" stroke-width="2.5"/><circle cx="500" cy="-90" r="25" fill="#ffb547" stroke="#000" stroke-width="3"/><text x="500" y="-81" fill="#111" font-family="IBM Plex Sans, sans-serif" font-weight="700" font-size="26" text-anchor="middle">2</text></g>
+</svg>

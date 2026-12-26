@@ -1,66 +1,106 @@
 ---
-title: Introductory flight
-lead: An introductory flight in single player — start-up, hover, traffic pattern and landing — without weapons.
-keywords: [first flight, tutorial, hover, takeoff, landing, beginner, quick start]
+title: Your First Flight
+lead: "A short guided flight in single player: start-up, hover, a circuit and a landing, with links to the detailed pages."
+keywords: [first flight, tutorial, hover, takeoff, landing, taxi, beginner, quick start, circuit, traffic pattern]
 ---
+
+This walk-through uses the default keyboard controls with auto pedal on. With a stick and pedals the steps are the same, and you work the pedals and the trim yourself.
 
 ## Setup
 
-1. Bindings – Set the cockpit cursor, flight controls and collective. See [Controls and bindings]({{ '/getting-started/controls/' | relative_url }}).
-2. Control scheme – Bind the keyboard, HOTAS/gamepad or mouse cyclic and pedal bindings, and check the options under **Addon Options → BradMick's HeliSim**. See [Addon settings]({{ '/getting-started/settings/' | relative_url }}#helisim). Keyboard: auto pedal and auto taxi are on by default.
-3. Editor – Place an **AH-64D BLOCK I** on an open area or airfield in daylight, with an **AH-64D Pilot** in the pilot crew station (rear), set playable; **Play Scenario**.
+1. Check your binds. You need the cockpit cursor, the flight controls, **Parking Brake - Release/Set** and **Tail Wheel - Unlock/Lock**. See [Controls and Bindings]({{ '/getting-started/controls/' | relative_url }}).
+2. Check the HeliSim settings under **Options > Addon Options > BradMick's HeliSim**. On a keyboard, leave **Keyboard/Gamepad & Mouse Auto Pedal** and **Keyboard & Mouse Auto Taxi** on. See [Addon Settings]({{ '/getting-started/settings/' | relative_url }}#helisim).
+3. In the Eden editor, place a **UH-60M Blackhawk** from **BLUFOR > NATO > Hatchet H-60** on an airfield or an open, level area, in daylight.
+4. Make yourself the pilot and press **Play Scenario**.
 {: .steps}
 
-## Start-up
+The aircraft is cold: everything off, the rotor stopped, the parking brake set and the tail wheel locked.
 
-Perform the [start-up checks]({{ '/flying/startup/' | relative_url }}), from the interior check through the before takeoff check.
+> Press **Help Mode** (<kbd>Left Ctrl</kbd>+<kbd>H</kbd> by default) to see your interaction keys and labels on the battery switches and the FMS units.
+{: .tip}
 
-The aircraft is ready for flight with Nr at 101% and no warnings or cautions on the UFD.
+## Start-Up
+
+Follow the [Start-Up]({{ '/flying/startup/' | relative_url }}) procedure from the batteries to both power control levers at FLY. Keep the [EICAS]({{ '/displays/mfd/eicas/' | relative_url }}) page up while you work.
+
+The aircraft is ready when:
+
+- Np and Nr are at 100%.
+- The `GEN 1 FAIL`{: .mpd} and `GEN 2 FAIL`{: .mpd} cautions are out.
+- The **Rotor Brake** is **OFF**.
+
+Leave the parking brake set for now. The `PARKING BRAKE ON`{: .mpd} advisory shows while it is set.
 
 ## Hover
 
-With hover symbology selected ({% include key.html id="fza_ah64_symbologySelectDown" %}), press and hold the force trim interrupt. Apply collective while applying left pedal and left cyclic as required to maintain heading and position. At approximately 20% below hover power the aircraft becomes "light on the wheels". Continue increasing collective until the aircraft settles at 5 ft. Once stabilized at 5 ft, release the force trim and engage the attitude and altitude holds as desired.
-
-Below 5 kt ground speed, attitude hold operates in position hold and holds the aircraft over the ground. A drift of approximately 50 ft from the hold point displays the `HOVER DRIFT`{: .mpd} advisory.
-
-## Traffic pattern
-
-### Takeoff and climb
-
-With transition symbology selected ({% include key.html id="fza_ah64_symbologySelectUp" %}), press and hold the force trim interrupt. Increase the collective a minimum of 10% above hover power, not to exceed maximum torque available or 100%, whichever is lower. Apply pedal as necessary to maintain ground track alignment below 50 ft, or commensurate with obstacles, and apply forward cyclic as necessary to achieve 50 kt by 50 ft.
-
-Once above 50 ft, place the aircraft in aerodynamic trim, ball centered. Maintain a 500 ft per minute rate of climb, ±200 fpm. Within 10% of the rate of climb (approximately 50 ft) of the desired cruise altitude, apply forward cyclic to accelerate to the desired cruise speed and level the VSI at the desired cruise altitude. Once stable, release the force trim and engage the attitude and altitude holds as desired.
-
-### Downwind
-
-On downwind, complete the before landing check:
-
-1. Weapons – Safe; ground override – Off; nothing actioned in the high action display.
-2. ASE – Safe.
-3. Tail wheel – Locked; TAIL WHEEL button light off.
-4. Parking brake – Released, handle in.
-5. Power – Sufficient for the approach.
+1. Leave the cyclic alone and raise the collective slowly (<kbd>Left Shift</kbd>). The lever stays where you leave it.
+2. As the aircraft leaves the ground, stop raising the collective. Auto pedal holds the heading for you.
+3. Hold the aircraft still with short taps on <kbd>W</kbd> <kbd>S</kbd> <kbd>A</kbd> <kbd>D</kbd>. A tap asks for a slow rate. When you release the key, the aircraft holds the attitude it has.
+4. Settle at about 10 ft and practise holding one spot.
 {: .steps}
 
-### Base to final
+A steady hover sits left side low, about 2.4 degrees. This is normal. If you hold the aircraft level instead, it drifts sideways.
 
-Prior to turning base, press and hold the force trim interrupt and reduce the collective approximately 20% below cruise. Apply aft cyclic as necessary to maintain a 500 fpm ±200 fpm rate of descent while decelerating to approximately 20 kt below cruise speed. Perform a smooth, continuous turn to final. Once at the desired altitude, adjust the collective to arrest the rate of descent and maintain the desired airspeed until the desired approach angle is reached.
+If you fly the pedals yourself: raising the collective needs left pedal, and the hover takes about a third left pedal.
 
-Maintain a constant approach angle by keeping the flight path vector slightly above the intended point of landing. Control the flight path vector vertically with a combination of fore/aft cyclic and collective, and laterally with cyclic. Maintain the aircraft in aerodynamic trim until 50 ft, then apply pedal to align the velocity vector with the lubber line.
+## Circuit
+
+### Takeoff and Climb
+
+1. From the hover, hold <kbd>W</kbd> until the nose is a little below the horizon, then release. The aircraft keeps that attitude and accelerates.
+2. Add collective to climb as the speed builds.
+3. Climb to about 500 ft above the ground and turn back parallel to your landing area.
+{: .steps}
+
+Use the pedals to centre the trim ball, not to line the nose up. With auto pedal on, HeliSim does this for you above 50 ft and 50 kt ground speed.
+
+### Level Flight
+
+1. Raise the nose a little with <kbd>S</kbd> and lower the collective until the climb stops.
+2. Watch airspeed, altitude and vertical speed on the [PFD]({{ '/displays/mfd/pfd/' | relative_url }}).
+3. If you bound **Altitude Hold**, press it once you are level. It engages only within 200 ft/min of level flight, and drops out when you move the collective.
+{: .steps}
+
+### Approach
+
+1. Slow down early. Raise the nose a little and lower the collective.
+2. Turn toward your landing area and keep a shallow, steady descent.
+3. Keep slowing as you get closer, and let the aircraft settle into a hover over the spot.
+{: .steps}
+
+> Do not descend fast at low airspeed. A descent of more than about 2,000 ft/min below about 24 kt puts the aircraft into vortex ring state: the camera starts to shake, and it gets worse as the descent gets faster. Lower the nose to gain airspeed. See [HeliSim Flight Model]({{ '/flying/flight-model/' | relative_url }}).
+{: .warning}
 
 ### Landing
 
-Expect to lose sight of the intended point of landing at approximately 100 to 150 ft AGL. Select reference points to the left and right of the aircraft to assist in maintaining a constant approach angle. At approximately 30 ft, apply aft cyclic and increase the collective to effect a smooth touchdown, or terminate to a 5 ft hover.
+1. Add collective to stop the descent in a low hover.
+2. Lower the collective slowly until the wheels take the weight.
+3. Lower the collective fully.
+{: .steps}
 
-> Transition symbology is maintained until the flight path vector disappears, to assist in maintaining orientation during the landing.
-{: .note}
+## Taxi
 
-> During the approach, the rate of descent must be controlled within the power available. A rate of descent allowed to build at low airspeed places the aircraft behind the power curve, where the helicopter settles with insufficient power applied to arrest the weight of the aircraft: settling with power. Arresting each 100 fpm of descent requires approximately 2% torque above IGE hover torque; the rate of descent must not exceed what the remaining power margin can arrest. See [Settling with power]({{ '/flying/flight-model/' | relative_url }}#settling-with-power).
-{: .caution}
+With **Keyboard & Mouse Auto Taxi** on, the pitch keys ask for a taxi speed while you are on the wheels.
 
-## Further reading
+1. Release the parking brake. `PARKING BRAKE ON`{: .mpd} goes out.
+2. Unlock the tail wheel so that you can turn.
+3. Keep the collective low.
+4. Hold <kbd>W</kbd>: the aircraft rolls forward and holds 6 kt. Release the key and it stops.
+5. Hold <kbd>Q</kbd> or <kbd>E</kbd> to turn.
+6. When you are parked, set the parking brake and lock the tail wheel.
+{: .steps}
 
-- [Flight control modes]({{ '/flying/flight-control/' | relative_url }}): force trim and the hold modes.
-- [IHADSS]({{ '/displays/ihadss/' | relative_url }}): the flight and weapon symbology formats.
-- [MPDs]({{ '/displays/mpd/' | relative_url }}) and the [TSD]({{ '/displays/mpd/tsd/' | relative_url }}) for navigation.
-- With a CPG: [Sights and acquisition]({{ '/targeting/sights/' | relative_url }}) and [Weapons]({{ '/weapons/was/' | relative_url }}).
+There is no indication for the tail wheel lock in 0.8.0.
+
+## Shutdown
+
+Follow the [Shutdown]({{ '/flying/shutdown/' | relative_url }}) procedure.
+
+## Further Reading
+
+- [HeliSim Flight Model]({{ '/flying/flight-model/' | relative_url }}): how the aircraft flies, ground handling, and flying with a stick and pedals.
+- [Flight Control Modes]({{ '/flying/flight-control/' | relative_url }}): trim, the holds and the flight director.
+- [Cockpit Tour]({{ '/aircraft/cockpit/' | relative_url }}) and [Using the MFDs]({{ '/displays/mfd/' | relative_url }}).
+- [Helmet Display]({{ '/displays/hmd/' | relative_url }}): flight data in front of your eye.
+- [Emergency Procedures]({{ '/flying/emergency/' | relative_url }}).
+- With a crew: [Crew Stations]({{ '/aircraft/crew/' | relative_url }}) and [Hoist, Rescue and Cargo]({{ '/mission/hoist/' | relative_url }}).
